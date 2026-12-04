@@ -1,0 +1,3796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owl Study</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFFFF'/%3E%3Cpolygon points='32,6 10,16 32,26 54,16' fill='%231D8A73'/%3E%3Cpath d='M50 17.5V31' stroke='%23F4A62A' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='34' r='8.5' fill='%231D8A73'/%3E%3Ccircle cx='40' cy='34' r='8.5' fill='%231D8A73'/%3E%3Ccircle cx='24' cy='34' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='34' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='34.5' r='3' fill='%23F4A62A'/%3E%3Ccircle cx='39.5' cy='34.5' r='3' fill='%23F4A62A'/%3E%3Cpolygon points='32,35.5 28.8,40.5 32,44.5 35.2,40.5' fill='%23F4A62A'/%3E%3Cpath d='M23.5 43.5L32 46.5L40.5 43.5L38.5 55.5L32 59.5L25.5 55.5Z' fill='%23F4A62A'/%3E%3Cpath d='M22.5 43C15.5 43.5 11.5 49.5 13.5 56.5C15 60 19.5 60 22.5 56.5Z' fill='%231D8A73'/%3E%3Cpath d='M41.5 43C48.5 43.5 52.5 49.5 50.5 56.5C49 60 44.5 60 41.5 56.5Z' fill='%231D8A73'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F6F5F2;
+  --surface: #FFFFFF;
+  --surface-2: #F0EEEA;
+  --surface-3: #E7E4DE;
+  --ink: #111110;
+  --ink-2: #52514E;
+  --ink-3: #8A8882;
+  --border: #E4E1DA;
+  --border-2: #D2CEC4;
+  --accent: #18181B;
+  --accent-inv: #FFFFFF;
+  --emerald: #15803D;
+  --emerald-bg: #DCFCE7;
+  --amber: #B45309;
+  --amber-bg: #FEF3C7;
+  --crimson: #BE123C;
+  --crimson-bg: #FFE4E6;
+  --blue: #1D4ED8;
+  --blue-bg: #DBEAFE;
+  --shadow-sm: 0 1px 2px rgba(17, 17, 16, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 17, 16, 0.06);
+  --shadow-lg: 0 24px 60px rgba(17, 17, 16, 0.14);
+}
+
+body.dark {
+  --bg: #0D0D0C;
+  --surface: #151514;
+  --surface-2: #1E1E1C;
+  --surface-3: #282825;
+  --ink: #F4F3EF;
+  --ink-2: #A19F98;
+  --ink-3: #6B6963;
+  --border: #262623;
+  --border-2: #363632;
+  --accent: #F4F3EF;
+  --accent-inv: #0D0D0C;
+  --emerald: #4ADE80;
+  --emerald-bg: rgba(74, 222, 128, 0.12);
+  --amber: #FBBF24;
+  --amber-bg: rgba(251, 191, 36, 0.12);
+  --crimson: #FB7185;
+  --crimson-bg: rgba(251, 113, 133, 0.12);
+  --blue: #60A5FA;
+  --blue-bg: rgba(96, 165, 250, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+.editorial { font-family: 'Newsreader', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: transparent; transition: all 0.15s ease; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+
+/* AUTH GATEWAY */
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  background: var(--bg);
+}
+.auth-left {
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.auth-right {
+  background: var(--surface);
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.auth-box { width: 100%; max-width: 380px; }
+.seg-tabs {
+  display: flex;
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.seg-tabs button {
+  flex: 1;
+  padding: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.seg-tabs button.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* APP SHELL */
+.shell { display: none; min-height: 100vh; }
+.shell.visible { display: flex; }
+
+.sidebar {
+  width: 232px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 12px 16px;
+  overflow-y: auto;
+}
+.brand-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 8px 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+.owl-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-cat {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 14px 10px 4px;
+}
+.nav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: left;
+  margin-bottom: 1px;
+}
+.nav-link svg { width: 15px; height: 15px; stroke-width: 1.8; flex-shrink: 0; opacity: 0.75; }
+.nav-link:hover { background: var(--surface-2); color: var(--ink); }
+.nav-link.active {
+  background: var(--surface-2);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 2.5px 0 0 #1D8A73;
+}
+.nav-link.active svg { opacity: 1; color: #1D8A73; }
+
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.credit-note {
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.main-area {
+  margin-left: 232px;
+  width: calc(100% - 232px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 54px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(246, 245, 242, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body.dark .topbar { background: rgba(13, 13, 12, 0.85); }
+
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.cmd-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.cmd-btn:hover { border-color: var(--border-2); color: var(--ink); }
+.kbd {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+}
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--border-2); }
+.icon-btn svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+.page-wrap {
+  padding: 32px 36px 110px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* EDITORIAL COMPONENTS */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.panel:hover {
+  border-color: var(--border-2);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.panel-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.kicker {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+.btn:hover { background: var(--surface-2); border-color: var(--border-2); }
+.btn-solid {
+  background: var(--accent);
+  color: var(--accent-inv);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.btn-solid:hover { opacity: 0.88; background: var(--accent); }
+.btn-danger {
+  background: var(--crimson-bg);
+  color: var(--crimson);
+  border-color: rgba(190, 18, 60, 0.2);
+  font-weight: 600;
+}
+
+.field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 13px;
+  outline: none;
+}
+.field:focus { border-color: var(--ink); background: var(--surface); }
+
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+}
+.tag-high { background: var(--crimson-bg); color: var(--crimson); }
+.tag-medium { background: var(--amber-bg); color: var(--amber); }
+.tag-low { background: var(--emerald-bg); color: var(--emerald); }
+.tag-blue { background: var(--blue-bg); color: var(--blue); }
+.tag-muted { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border); }
+
+/* METRIC STRIP */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-cell {
+  padding: 18px 22px;
+  border-right: 1px solid var(--border);
+}
+.kpi-cell:last-child { border-right: none; }
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+.c-3 { grid-column: span 3; }
+.c-4 { grid-column: span 4; }
+.c-5 { grid-column: span 5; }
+.c-6 { grid-column: span 6; }
+.c-7 { grid-column: span 7; }
+.c-8 { grid-column: span 8; }
+.c-12 { grid-column: span 12; }
+
+/* CLEAN LIST ROWS (NO NESTED BOXES) */
+.list-divide > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.list-divide > div:last-child { border-bottom: none; padding-bottom: 2px; }
+.list-divide > div:first-child { padding-top: 2px; }
+
+.chk {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--surface);
+  color: transparent;
+}
+.chk.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.bar-bg {
+  height: 5px;
+  background: var(--surface-2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.bar-fg {
+  height: 100%;
+  background: var(--ink);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+
+/* TRUE 3D HINGED SPLIT-FLAP MECHANICAL CLOCK */
+.flip-board {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 44px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.flip-board.dim {
+  background: radial-gradient(circle at 50% 35%, #1E1A16 0%, #0D0C0B 100%);
+  border-color: #29241F;
+  color: #E7D5C0;
+}
+.flip-board.zen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.flip-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 26px 0;
+  flex-wrap: wrap;
+}
+.split-card {
+  --w: 126px;
+  --h: 148px;
+  --fs: 72px;
+  --card-bg: #1B1B19;
+  --card-top: #21211F;
+  --card-fg: #F7F6F2;
+  width: var(--w);
+  height: var(--h);
+  position: relative;
+  border-radius: 14px;
+  perspective: 900px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--fs);
+  font-weight: 600;
+  user-select: none;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+.split-card.md {
+  --w: 98px;
+  --h: 114px;
+  --fs: 54px;
+  border-radius: 12px;
+}
+.flip-board.dim .split-card {
+  --card-bg: #171411;
+  --card-top: #1D1915;
+  --card-fg: #E8A864;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+}
+.split-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--card-fg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.split-half span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: var(--h);
+  line-height: var(--h);
+  text-align: center;
+  display: block;
+}
+.split-top {
+  top: 0;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bg) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.72);
+}
+.split-card.md .split-top { border-radius: 12px 12px 0 0; }
+.split-top span { top: 0; }
+
+.split-bottom {
+  bottom: 0;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #141413 0%, var(--card-bg) 28%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.split-card.md .split-bottom { border-radius: 0 0 12px 12px; }
+.split-bottom span { bottom: 0; }
+
+/* Animated folding upper & lower leaves */
+.split-leaf-top {
+  z-index: 3;
+  transform-origin: 50% 100%;
+  transform: rotateX(0deg);
+}
+.split-leaf-bottom {
+  z-index: 4;
+  transform-origin: 50% 0%;
+  transform: rotateX(90deg);
+}
+.split-card.flipping .split-leaf-top {
+  animation: leafTopFold 0.24s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+.split-card.flipping .split-leaf-bottom {
+  animation: leafBottomUnfold 0.24s cubic-bezier(0.33, 1, 0.68, 1) 0.22s forwards;
+}
+@keyframes leafTopFold {
+  0% { transform: rotateX(0deg); filter: brightness(1); }
+  100% { transform: rotateX(-90deg); filter: brightness(0.45); }
+}
+@keyframes leafBottomUnfold {
+  0% { transform: rotateX(90deg); filter: brightness(0.55); }
+  100% { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+/* Center mechanical axle line & side hinge notches */
+.split-axle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 6;
+  pointer-events: none;
+}
+.split-axle::before,
+.split-axle::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 5px;
+  height: 10px;
+  background: #2E2E2B;
+  border-radius: 2px;
+}
+.split-axle::before { left: 3px; }
+.split-axle::after { right: 3px; }
+
+
+/* OWL MISSION CONTROL — FUTURISTIC TELEMETRY & GAMIFICATION */
+.mc-hero {
+  background: linear-gradient(135deg, #121716 0%, #162421 55%, #1D2A27 100%);
+  color: #F4F3EF;
+  border: 1px solid #263A35;
+  border-radius: 16px;
+  padding: 24px 26px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(17, 17, 16, 0.14);
+}
+.mc-hero::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(29, 138, 115, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+.mc-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: rgba(29, 138, 115, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #4ADE80;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mc-xp-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.mc-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1D8A73 0%, #F4A62A 100%);
+  border-radius: 99px;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ring-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ring-wrap svg {
+  transform: rotate(-90deg);
+}
+.ring-center {
+  position: absolute;
+  text-align: center;
+}
+.mc-celebrate {
+  position: fixed;
+  top: 72px;
+  right: 28px;
+  z-index: 120;
+  background: #141C1A;
+  color: #F4F3EF;
+  border: 1px solid #1D8A73;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: mcPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes mcPop {
+  0% { opacity: 0; transform: translateY(-14px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mc-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 125;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: mcParticle 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes mcParticle {
+  0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(240deg); }
+}
+.mc-hist-bar {
+  width: 100%;
+  max-width: 34px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #1D8A73 0%, #135E4E 100%);
+  transition: height 0.35s ease;
+}
+
+/* FLOATING BOTTOM-RIGHT TIME & TIMER PILL */
+.dock {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.dock-card {
+  width: 272px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+}
+.dock-card.open { display: block; }
+.dock-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 500;
+}
+.dock-trigger:hover { border-color: var(--border-2); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-3); }
+.dot.live { background: var(--emerald); }
+
+/* COMMAND MODAL */
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 16, 0.42);
+  backdrop-filter: blur(3px);
+  z-index: 90;
+  display: none;
+  place-items: start center;
+  padding-top: 12vh;
+}
+.modal-bg.open { display: grid; }
+.cmd-panel {
+  width: 92%;
+  max-width: 500px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 35;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 8px 4px;
+  justify-content: space-around;
+}
+.mobile-nav button { font-size: 11px; font-weight: 500; color: var(--ink-2); }
+.mobile-nav button.active { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1040px) {
+  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  .kpi-cell:nth-child(2) { border-right: none; }
+  .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .c-3, .c-4, .c-5, .c-6, .c-7, .c-8 { grid-column: span 12; }
+  .auth-wrap { grid-template-columns: 1fr; }
+  .auth-left { display: none; }
+}
+@media (max-width: 760px) {
+  .sidebar { display: none; }
+  .main-area { margin-left: 0; width: 100%; }
+  .mobile-nav { display: flex; }
+  .topbar { padding: 0 16px; }
+  .page-wrap { padding: 20px 16px 120px; }
+  .dock { bottom: 64px; right: 14px; }
+  .flap { width: 78px; height: 96px; font-size: 42px; }
+}
+</style>
+</head>
+<body>
+
+<!-- WELCOME & SIGN-IN GATEWAY -->
+<div id="authScreen" class="auth-wrap">
+  <div class="auth-left">
+    <div>
+      <div style="display:flex; align-items:center; gap:11px; margin-bottom: 24px;">
+        <div class="owl-mark" style="width:36px; height:36px; border-radius:9px;"><svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Owl Study Logo">
+  <!-- Mortarboard Cap -->
+  <polygon points="32,6 10,16 32,26 54,16" fill="#1D8A73"/>
+  <path d="M20 20.5V27.5C20 27.5 25.5 31 32 31C38.5 31 44 27.5 44 27.5V20.5L32 26L20 20.5Z" fill="#187863"/>
+  <!-- Tassel -->
+  <path d="M50 17.5V31" stroke="#F4A62A" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="32.5" r="2.2" fill="#F4A62A"/>
+  <!-- Brow Horns -->
+  <path d="M15 24C18 26 23 28.5 27 29.5L23 32.5C18.5 31 15.5 28 15 24Z" fill="#1D8A73"/>
+  <path d="M49 24C46 26 41 28.5 37 29.5L41 32.5C45.5 31 48.5 28 49 24Z" fill="#1D8A73"/>
+  <!-- Head & Eyes -->
+  <circle cx="24" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="40" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="24" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="40" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="39.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="23.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <circle cx="38.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <polygon points="32,35.5 28.8,40.5 32,44.5 35.2,40.5" fill="#F4A62A"/>
+  <!-- Chest Shield -->
+  <path d="M23.5 43.5C27 45 30 45.8 32 46.5C34 45.8 37 45 40.5 43.5L38.5 55.5L32 59.5L25.5 55.5L23.5 43.5Z" fill="#F4A62A"/>
+  <!-- Wings -->
+  <path d="M22.5 43C15.5 43.5 11.5 49.5 13.5 56.5C15 60 19.5 60 22.5 56.5C24 54.5 24 47.5 22.5 43Z" fill="#1D8A73"/>
+  <path d="M41.5 43C48.5 43.5 52.5 49.5 50.5 56.5C49 60 44.5 60 41.5 56.5C40 54.5 40 47.5 41.5 43Z" fill="#1D8A73"/>
+  <!-- Feet -->
+  <rect x="24.5" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="28.3" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="32.9" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="36.7" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+</svg></div>
+        <div>
+          <div style="font-size:15px; font-weight:700; letter-spacing:-0.02em; line-height:1.1;">Owl Study</div>
+          <div class="kicker" style="margin-top:2px;">Academic Workspace</div>
+        </div>
+      </div>
+      <h1 class="editorial" style="font-size: 48px; line-height: 1.05; margin-bottom: 18px;">
+        A calm, deliberate space for serious study.
+      </h1>
+      <p style="color: var(--ink-2); font-size: 14px; line-height: 1.65; max-width: 440px;">
+        Organize your syllabus, run mechanical split-flap focus blocks, capture distracting thoughts without losing momentum, and review spaced-repetition flashcards. All records persist locally in your browser.
+      </p>
+    </div>
+
+    <div style="display: grid; gap: 14px; border-top: 1px solid var(--border); padding-top: 24px; max-width: 440px;">
+      <div style="font-size: 12.5px; color: var(--ink-2);">
+        <strong style="color: var(--ink);">Focus & Timekeeping</strong> — 3D split-flap clock, Pomodoro presets, distraction park, and stopwatch.
+      </div>
+      <div style="font-size: 12.5px; color: var(--ink-2);">
+        <strong style="color: var(--ink);">Spaced Active Recall</strong> — Leitner flashcard scheduling and automated chapter review intervals.
+      </div>
+      <div style="font-size: 12.5px; color: var(--ink-2);">
+        <strong style="color: var(--ink);">Local SQL Storage</strong> — Account-scoped browser persistence with one-click JSON export and restore.
+      </div>
+    </div>
+
+    <div style="font-size: 11.5px; color: var(--ink-3);">
+      Created with love & affection for students, by student <strong style="color: var(--ink);">Priyanshu Sharma</strong>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-box">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
+        <div class="owl-mark">
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Owl Study Logo">
+  <!-- Mortarboard Cap -->
+  <polygon points="32,6 10,16 32,26 54,16" fill="#1D8A73"/>
+  <path d="M20 20.5V27.5C20 27.5 25.5 31 32 31C38.5 31 44 27.5 44 27.5V20.5L32 26L20 20.5Z" fill="#187863"/>
+  <!-- Tassel -->
+  <path d="M50 17.5V31" stroke="#F4A62A" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="32.5" r="2.2" fill="#F4A62A"/>
+  <!-- Brow Horns -->
+  <path d="M15 24C18 26 23 28.5 27 29.5L23 32.5C18.5 31 15.5 28 15 24Z" fill="#1D8A73"/>
+  <path d="M49 24C46 26 41 28.5 37 29.5L41 32.5C45.5 31 48.5 28 49 24Z" fill="#1D8A73"/>
+  <!-- Head & Eyes -->
+  <circle cx="24" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="40" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="24" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="40" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="39.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="23.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <circle cx="38.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <polygon points="32,35.5 28.8,40.5 32,44.5 35.2,40.5" fill="#F4A62A"/>
+  <!-- Chest Shield -->
+  <path d="M23.5 43.5C27 45 30 45.8 32 46.5C34 45.8 37 45 40.5 43.5L38.5 55.5L32 59.5L25.5 55.5L23.5 43.5Z" fill="#F4A62A"/>
+  <!-- Wings -->
+  <path d="M22.5 43C15.5 43.5 11.5 49.5 13.5 56.5C15 60 19.5 60 22.5 56.5C24 54.5 24 47.5 22.5 43Z" fill="#1D8A73"/>
+  <path d="M41.5 43C48.5 43.5 52.5 49.5 50.5 56.5C49 60 44.5 60 41.5 56.5C40 54.5 40 47.5 41.5 43Z" fill="#1D8A73"/>
+  <!-- Feet -->
+  <rect x="24.5" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="28.3" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="32.9" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="36.7" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+</svg>
+        </div>
+        <div>
+          <div style="font-size: 16px; font-weight: 700; letter-spacing: -0.02em;">Owl Study</div>
+          <div style="font-size: 11.5px; color: var(--ink-3);">Sign in to your local workspace</div>
+        </div>
+      </div>
+
+      <div class="seg-tabs">
+        <button id="tabSignIn" class="active" onclick="setAuthMode('signin')">Sign In</button>
+        <button id="tabSignUp" onclick="setAuthMode('signup')">Create Account</button>
+        <button id="tabReset" onclick="setAuthMode('reset')">Reset Password</button>
+      </div>
+
+      <div id="authAlert" style="display:none; padding: 9px 12px; border-radius: 7px; font-size: 12px; margin-bottom: 14px;"></div>
+
+      <div style="display: grid; gap: 13px;">
+        <div id="authNameWrap" style="display: none;">
+          <label class="kicker" style="display:block; margin-bottom: 5px;">Full Name</label>
+          <input id="authName" class="field" placeholder="Priyanshu Sharma">
+        </div>
+        <div>
+          <label class="kicker" style="display:block; margin-bottom: 5px;">Email Address</label>
+          <input id="authEmail" class="field" type="email" value="priyanshu@owlstudy.local">
+        </div>
+        <div id="authPassWrap">
+          <label class="kicker" style="display:block; margin-bottom: 5px;">Password</label>
+          <input id="authPass" class="field" type="password" value="study123">
+        </div>
+        <button id="authSubmitBtn" class="btn btn-solid" style="width: 100%; padding: 9px; margin-top: 2px;" onclick="handleAuthSubmit()">Sign In</button>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px; margin: 18px 0; color: var(--ink-3); font-size: 11px;">
+        <span style="flex:1; height:1px; background: var(--border);"></span> OR <span style="flex:1; height:1px; background: var(--border);"></span>
+      </div>
+
+      <button class="btn" style="width: 100%; padding: 9px;" onclick="loginDemo()">
+        Continue as Demo Student
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN WORKSPACE -->
+<div id="appShell" class="shell">
+  <aside class="sidebar">
+    <div class="brand-header">
+      <div class="owl-mark">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Owl Study Logo">
+  <!-- Mortarboard Cap -->
+  <polygon points="32,6 10,16 32,26 54,16" fill="#1D8A73"/>
+  <path d="M20 20.5V27.5C20 27.5 25.5 31 32 31C38.5 31 44 27.5 44 27.5V20.5L32 26L20 20.5Z" fill="#187863"/>
+  <!-- Tassel -->
+  <path d="M50 17.5V31" stroke="#F4A62A" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="32.5" r="2.2" fill="#F4A62A"/>
+  <!-- Brow Horns -->
+  <path d="M15 24C18 26 23 28.5 27 29.5L23 32.5C18.5 31 15.5 28 15 24Z" fill="#1D8A73"/>
+  <path d="M49 24C46 26 41 28.5 37 29.5L41 32.5C45.5 31 48.5 28 49 24Z" fill="#1D8A73"/>
+  <!-- Head & Eyes -->
+  <circle cx="24" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="40" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="24" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="40" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="39.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="23.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <circle cx="38.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <polygon points="32,35.5 28.8,40.5 32,44.5 35.2,40.5" fill="#F4A62A"/>
+  <!-- Chest Shield -->
+  <path d="M23.5 43.5C27 45 30 45.8 32 46.5C34 45.8 37 45 40.5 43.5L38.5 55.5L32 59.5L25.5 55.5L23.5 43.5Z" fill="#F4A62A"/>
+  <!-- Wings -->
+  <path d="M22.5 43C15.5 43.5 11.5 49.5 13.5 56.5C15 60 19.5 60 22.5 56.5C24 54.5 24 47.5 22.5 43Z" fill="#1D8A73"/>
+  <path d="M41.5 43C48.5 43.5 52.5 49.5 50.5 56.5C49 60 44.5 60 41.5 56.5C40 54.5 40 47.5 41.5 43Z" fill="#1D8A73"/>
+  <!-- Feet -->
+  <rect x="24.5" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="28.3" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="32.9" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="36.7" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+</svg>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;">Owl Study</div>
+        <div style="font-size: 11px; color: var(--ink-3);">Student Workspace</div>
+      </div>
+    </div>
+
+    <div class="nav-cat">Overview</div>
+    <button class="nav-link active" data-page="dashboard" onclick="navigate('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-link" data-page="analytics" onclick="navigate('analytics')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytics
+    </button>
+    <button class="nav-link" data-page="achievements" onclick="navigate('achievements')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      Achievements
+    </button>
+
+    <div class="nav-cat">Plan</div>
+    <button class="nav-link" data-page="subjects" onclick="navigate('subjects')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      My Subjects
+    </button>
+    <button class="nav-link" data-page="calendar" onclick="navigate('calendar')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Calendar
+    </button>
+    <button class="nav-link" data-page="planner" onclick="navigate('planner')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Study Planner
+    </button>
+    <button class="nav-link" data-page="revision" onclick="navigate('revision')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      Revision Planner
+    </button>
+    <button class="nav-link" data-page="exams" onclick="navigate('exams')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      Exam Countdown
+    </button>
+
+    <div class="nav-cat">Do</div>
+    <button class="nav-link" data-page="focus" onclick="navigate('focus')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      Focus Mode
+    </button>
+    <button class="nav-link" data-page="tasks" onclick="navigate('tasks')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Tasks
+    </button>
+    <button class="nav-link" data-page="homework" onclick="navigate('homework')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Homework
+    </button>
+
+    <div class="nav-cat">Learn</div>
+    <button class="nav-link" data-page="notes" onclick="navigate('notes')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Notes
+    </button>
+    <button class="nav-link" data-page="flashcards" onclick="navigate('flashcards')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Flashcards
+    </button>
+    <button class="nav-link" data-page="mission" onclick="navigate('mission')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      Owl Mission Control
+    </button>
+    <button class="nav-link" data-page="scratchpad" onclick="navigate('scratchpad')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+      Calculator
+    </button>
+
+
+    <div class="nav-cat">System</div>
+    <button class="nav-link" data-page="settings" onclick="navigate('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings & SQL
+    </button>
+    <button class="nav-link" data-page="about" onclick="navigate('about')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      About & Privacy
+    </button>
+
+    <div class="sidebar-foot">
+      <div class="credit-note">
+        Created with love & affection for students, by student <strong style="color:var(--ink);">Priyanshu Sharma</strong><br>
+        <a href="mailto:team.owl.study@gmail.com" style="color:var(--ink); font-weight:600; text-decoration:underline;">team.owl.study@gmail.com</a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div style="font-size: 12.5px; color: var(--ink-3);">
+        Owl Study <span style="margin: 0 6px;">/</span> <strong id="pageCrumb" style="color: var(--ink); font-weight: 600;">Dashboard</strong>
+      </div>
+      <div class="top-actions">
+        <button class="cmd-btn" onclick="openCmd()">
+          <span>Quick jump or add task</span>
+          <span class="kbd">⌘K</span>
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Switch Light / Dark Mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <div style="font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface);" id="userNameChip">Priyanshu</div>
+      </div>
+    </header>
+
+    <main class="page-wrap" id="viewContainer"></main>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <button class="active" data-page="dashboard" onclick="navigate('dashboard')">Home</button>
+  <button data-page="subjects" onclick="navigate('subjects')">Subjects</button>
+  <button data-page="focus" onclick="navigate('focus')">Focus</button>
+  <button data-page="tasks" onclick="navigate('tasks')">Tasks</button>
+  <button data-page="settings" onclick="navigate('settings')">Settings</button>
+</nav>
+
+<!-- PERSISTENT BOTTOM-RIGHT LIVE TIME & TIMER PILL -->
+<div id="miniDock" class="dock" style="display: none;">
+  <div id="dockPopover" class="dock-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <span class="kicker" id="dockModeLabel">POMODORO TIMER</span>
+      <button style="font-size:11.5px; font-weight:600; text-decoration:underline;" onclick="document.getElementById('dockPopover').classList.remove('open'); navigate('focus', 'flip');">Flip Clock</button>
+    </div>
+    <div class="mono" id="dockBigTimer" style="font-size: 30px; font-weight: 500; margin-bottom: 3px;">25:00</div>
+    <div id="dockIntentPreview" style="font-size: 11.5px; color: var(--ink-2); margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Master Normalization & BCNF</div>
+    <div style="display:flex; gap:8px;">
+      <button id="dockToggleBtn" class="btn btn-solid" style="flex:1;" onclick="toggleTimer()">Start</button>
+      <button class="btn" onclick="resetTimer()">Reset</button>
+    </div>
+  </div>
+  <button class="dock-trigger" onclick="document.getElementById('dockPopover').classList.toggle('open')">
+    <span id="dockPulse" class="dot"></span>
+    <span class="mono" id="dockClockText">00:00 AM</span>
+    <span style="color: var(--border-2);">|</span>
+    <span class="mono" id="dockMiniTimer" style="font-weight: 600;">25:00</span>
+  </button>
+</div>
+
+<!-- COMMAND PALETTE -->
+<div id="cmdModal" class="modal-bg" onclick="if(event.target===this)closeCmd()">
+  <div class="cmd-panel">
+    <div style="padding: 12px 16px; border-bottom: 1px solid var(--border); display:flex; align-items:center; gap:10px;">
+      <input id="cmdInput" style="flex:1; border:none; outline:none; background:transparent; font-size:13.5px;" placeholder="Jump to any view or type a task and press Enter..." oninput="renderCmdList()" onkeydown="handleCmdKey(event)">
+      <span class="kbd">ESC</span>
+    </div>
+    <div id="cmdResults" style="padding: 8px; max-height: 320px; overflow-y: auto; display:grid; gap:3px;"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. IN-BROWSER RELATIONAL SQL STORAGE ENGINE (OwlSQL over localStorage)
+// ============================================================================
+class OwlSQL {
+  constructor() { this.userId = 'guest'; }
+  setUser(uid) { this.userId = uid || 'guest'; }
+  key(table) { return `owl_sql_${this.userId}_${table}`; }
+  selectAll(table) {
+    try {
+      const raw = localStorage.getItem(this.key(table));
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
+  }
+  saveTable(table, rows) {
+    localStorage.setItem(this.key(table), JSON.stringify(rows));
+    return rows;
+  }
+  insert(table, row) {
+    const rows = this.selectAll(table);
+    const rec = { id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), createdAt: new Date().toISOString(), ...row };
+    rows.unshift(rec);
+    this.saveTable(table, rows);
+    return rec;
+  }
+  update(table, id, patch) {
+    const rows = this.selectAll(table).map(r => r.id === id ? { ...r, ...patch } : r);
+    this.saveTable(table, rows);
+  }
+  remove(table, id) {
+    const rows = this.selectAll(table).filter(r => r.id !== id);
+    this.saveTable(table, rows);
+  }
+  getSettings() {
+    return this.selectAll('settings')[0] || {
+      theme: 'light',
+      dailyGoal: 120,
+      focusMin: 25,
+      shortMin: 5,
+      longMin: 15,
+      soundEnabled: true,
+      browserNotify: false,
+      clock24h: false
+    };
+  }
+  saveSettings(patch) {
+    const next = { ...this.getSettings(), ...patch };
+    this.saveTable('settings', [next]);
+    return next;
+  }
+  seedIfEmpty() {
+    const initFlag = `owl_sql_${this.userId}_initialized`;
+    if (localStorage.getItem(initFlag) || this.selectAll('subjects').length > 0) {
+      localStorage.setItem(initFlag, '1');
+      return;
+    }
+    localStorage.setItem(initFlag, '1');
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    const nextWeek = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+
+    this.saveTable('subjects', [
+      {
+        id: 'sub_1',
+        name: 'Database Management Systems',
+        color: '#1D4ED8',
+        chapters: [
+          { id: 'c1', title: 'Relational Algebra & SQL Queries', done: true, dueDate: tomorrow, step: 2 },
+          { id: 'c2', title: 'Functional Dependencies & BCNF', done: true, dueDate: nextWeek, step: 3 },
+          { id: 'c3', title: 'Transactions & Concurrency Control', done: false, dueDate: todayStr, step: 1 },
+          { id: 'c4', title: 'B+ Tree Indexing & Query Optimization', done: false, dueDate: todayStr, step: 1 }
+        ]
+      },
+      {
+        id: 'sub_2',
+        name: 'Design & Analysis of Algorithms',
+        color: '#15803D',
+        chapters: [
+          { id: 'c5', title: 'Divide & Conquer Recurrences', done: true, dueDate: tomorrow, step: 2 },
+          { id: 'c6', title: 'Dynamic Programming Patterns', done: false, dueDate: todayStr, step: 1 },
+          { id: 'c7', title: 'Greedy Algorithms & Minimum Spanning Trees', done: false, dueDate: nextWeek, step: 1 }
+        ]
+      },
+      {
+        id: 'sub_3',
+        name: 'Engineering Mathematics',
+        color: '#B45309',
+        chapters: [
+          { id: 'c8', title: 'Eigenvalues & Diagonalization', done: true, dueDate: nextWeek, step: 3 },
+          { id: 'c9', title: 'Probability Distributions', done: false, dueDate: todayStr, step: 1 }
+        ]
+      }
+    ]);
+
+    this.saveTable('tasks', [
+      { id: 't1', title: 'Solve 10 BCNF decomposition problems', subject: 'Database Management Systems', priority: 'High', deadline: todayStr, kind: 'task', done: false },
+      { id: 't2', title: 'Submit DAA Lab Assignment 4', subject: 'Design & Analysis of Algorithms', priority: 'High', deadline: tomorrow, kind: 'homework', done: false },
+      { id: 't3', title: 'Revise Master Theorem edge cases', subject: 'Design & Analysis of Algorithms', priority: 'Medium', deadline: todayStr, kind: 'task', done: true, completedDate: todayStr },
+      { id: 't4', title: 'Complete Probability worksheet', subject: 'Engineering Mathematics', priority: 'Low', deadline: nextWeek, kind: 'homework', done: false }
+    ]);
+
+    this.saveTable('flashcards', [
+      { id: 'fc1', subject: 'Database Management Systems', front: 'What defines Third Normal Form (3NF)?', back: 'A relation is in 2NF and no non-prime attribute is transitively dependent on any candidate key.', box: 1, dueDate: todayStr, reviews: 1 },
+      { id: 'fc2', subject: 'Design & Analysis of Algorithms', front: 'Time complexity of Dijkstra with a Binary Min-Heap?', back: 'O((V + E) log V), where V is vertices and E is edges.', box: 1, dueDate: todayStr, reviews: 0 },
+      { id: 'fc3', subject: 'Database Management Systems', front: 'What do the ACID properties stand for?', back: 'Atomicity, Consistency, Isolation, and Durability.', box: 2, dueDate: tomorrow, reviews: 2 }
+    ]);
+
+    this.saveTable('notes', [
+      { id: 'n1', title: 'Strict Two-Phase Locking (2PL)', subject: 'Database Management Systems', content: 'Strict 2PL requires a transaction to hold all of its exclusive (X) locks until it commits or aborts. This prevents cascading rollbacks and guarantees conflict serializability.', checklist: [{ text: 'Review lock compatibility matrix', done: true }, { text: 'Draw timestamp ordering example', done: false }], updatedAt: todayStr }
+    ]);
+
+    this.saveTable('exams', [
+      { id: 'ex1', name: 'Mid-Semester DBMS Exam', subject: 'Database Management Systems', date: nextWeek },
+      { id: 'ex2', name: 'Algorithms Lab Viva', subject: 'Design & Analysis of Algorithms', date: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10) }
+    ]);
+
+    this.saveTable('sessions', [
+      { id: 's1', title: 'Deep Work: Dynamic Programming', subject: 'Design & Analysis of Algorithms', date: todayStr, duration: 50, done: false },
+      { id: 's2', title: 'SQL Joins & Query Tuning', subject: 'Database Management Systems', date: tomorrow, duration: 45, done: false }
+    ]);
+
+    this.saveTable('focus_logs', [
+      { id: 'fl1', date: todayStr, minutes: 50, intent: 'DBMS Normalization & SQL Joins', subject: 'Database Management Systems' },
+      { id: 'fl2', date: new Date(Date.now() - 86400000).toISOString().slice(0, 10), minutes: 95, intent: 'Algorithms Recurrence Trees', subject: 'Design & Analysis of Algorithms' },
+      { id: 'fl3', date: new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10), minutes: 75, intent: 'Linear Algebra Review', subject: 'Engineering Mathematics' }
+    ]);
+
+    this.saveTable('distractions', [
+      { id: 'd1', text: 'Check library book return date after study block' }
+    ]);
+
+    this.saveSettings(this.getSettings());
+  }
+  exportSnapshot() {
+    const tables = ['subjects', 'tasks', 'flashcards', 'notes', 'exams', 'sessions', 'focus_logs', 'distractions', 'settings'];
+    const data = {};
+    tables.forEach(t => data[t] = this.selectAll(t));
+    return { app: 'Owl Study', version: 5, exportedAt: new Date().toISOString(), userId: this.userId, data };
+  }
+  importSnapshot(payload) {
+    if (!payload || !payload.data) throw new Error('Invalid JSON backup');
+    Object.entries(payload.data).forEach(([table, rows]) => {
+      if (Array.isArray(rows)) this.saveTable(table, rows);
+    });
+  }
+  wipeAll() {
+    const tables = ['subjects', 'tasks', 'flashcards', 'notes', 'exams', 'sessions', 'focus_logs', 'distractions', 'settings'];
+    tables.forEach(t => localStorage.removeItem(this.key(t)));
+    localStorage.removeItem(MC_STORE_PREFIX + this.userId);
+    this.seedIfEmpty();
+  }
+  clearAllEmpty() {
+    const tables = ['subjects', 'tasks', 'flashcards', 'notes', 'exams', 'sessions', 'focus_logs', 'distractions'];
+    const currentSettings = this.getSettings();
+    tables.forEach(t => this.saveTable(t, []));
+    this.saveTable('settings', [currentSettings]);
+    const todayStr = new Date().toISOString().slice(0, 10);
+    localStorage.setItem(MC_STORE_PREFIX + this.userId, JSON.stringify({
+      xp: 0,
+      streak: 0,
+      lastActiveDate: '',
+      claimedDates: [],
+      missions: [],
+      dailyStudyMins: {},
+      historyLog: []
+    }));
+  }
+}
+
+const db = new OwlSQL();
+
+// ============================================================================
+// 2. WEB AUDIO SYNTHESIZER
+// ============================================================================
+class SoundEngine {
+  constructor() { this.ctx = null; this.activeSound = 'none'; this.node = null; }
+  ensure() {
+    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+  }
+  playTick() {
+    if (!db.getSettings().soundEnabled) return;
+    try {
+      this.ensure();
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(90, this.ctx.currentTime + 0.035);
+      gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.035);
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.start(); osc.stop(this.ctx.currentTime + 0.04);
+    } catch {}
+  }
+  playChime() {
+    if (!db.getSettings().soundEnabled) return;
+    try {
+      this.ensure();
+      [523.25, 659.25, 783.99].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + idx * 0.14);
+        gain.gain.setValueAtTime(0.001, this.ctx.currentTime + idx * 0.14);
+        gain.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + idx * 0.14 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + idx * 0.14 + 0.9);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + idx * 0.14);
+        osc.stop(this.ctx.currentTime + idx * 0.14 + 0.95);
+      });
+    } catch {}
+  }
+  setAmbient(type) {
+    if (this.node) { try { this.node.stop(); this.node.disconnect(); } catch {} this.node = null; }
+    this.activeSound = type;
+    if (type === 'none') return;
+    try {
+      this.ensure();
+      const bufferSize = 2 * this.ctx.sampleRate;
+      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let lastOut = 0.0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        if (type === 'brown') {
+          data[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = data[i];
+          data[i] *= 2.8;
+        } else {
+          data[i] = white * 0.25;
+        }
+      }
+      const noise = this.ctx.createBufferSource();
+      noise.buffer = buffer; noise.loop = true;
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = type === 'rain' ? 950 : 340;
+      const gain = this.ctx.createGain();
+      gain.gain.value = type === 'rain' ? 0.12 : 0.22;
+      noise.connect(filter); filter.connect(gain); gain.connect(this.ctx.destination);
+      noise.start();
+      this.node = noise;
+    } catch {}
+  }
+}
+const audio = new SoundEngine();
+
+// ============================================================================
+// 3. STATE & NAVIGATION
+// ============================================================================
+const PAGE_NAMES = {
+  dashboard: 'Dashboard',
+  analytics: 'Analytics',
+  achievements: 'Achievements',
+  subjects: 'My Subjects',
+  calendar: 'Calendar',
+  planner: 'Study Planner',
+  revision: 'Revision Planner',
+  exams: 'Exam Countdown',
+  focus: 'Focus Mode',
+  tasks: 'Tasks',
+  homework: 'Homework',
+  notes: 'Notes',
+  flashcards: 'Flashcards',
+  mission: 'Owl Mission Control',
+  scratchpad: 'Scientific Calculator',
+  settings: 'Settings & SQL',
+  about: 'About & Privacy'
+};
+
+const SVG_CHECK = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+let state = {
+  user: null,
+  authMode: 'signin',
+  page: 'dashboard',
+  focusTab: 'pomodoro',
+  timerMode: 'focus',
+  presetName: 'Classic 25/5',
+  focusDuration: 25,
+  shortDuration: 5,
+  longDuration: 15,
+  remainingSec: 25 * 60,
+  timerRunning: false,
+  sessionIntent: 'Master Normalization & BCNF',
+  swSec: 0,
+  swRunning: false,
+  swLaps: [],
+  flipDim: false,
+  flipZen: false,
+  timerFlipStyle: true,
+  customTimerOpen: false,
+  taskFilter: 'all',
+  cardIndex: 0,
+  cardFlipped: false,
+  calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+  wipeConfirm: null,
+
+  calcExpr: '(125 * 4) / 5',
+  calcResult: '100',
+  calcHistory: []
+};
+
+function navigate(page, subFocusTab = null) {
+  state.page = page;
+  if (subFocusTab) state.focusTab = subFocusTab;
+  document.querySelectorAll('.nav-link, .mobile-nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  document.getElementById('pageCrumb').textContent = PAGE_NAMES[page] || page;
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTheme() {
+  const isDark = !document.body.classList.contains('dark');
+  document.body.classList.toggle('dark', isDark);
+  db.saveSettings({ theme: isDark ? 'dark' : 'light' });
+}
+
+// ============================================================================
+// 4. AUTHENTICATION
+// ============================================================================
+function setAuthMode(mode) {
+  state.authMode = mode;
+  ['signin', 'signup', 'reset'].forEach(m => {
+    const btn = document.getElementById('tab' + (m === 'signin' ? 'SignIn' : m === 'signup' ? 'SignUp' : 'Reset'));
+    if (btn) btn.classList.toggle('active', m === mode);
+  });
+  document.getElementById('authNameWrap').style.display = mode === 'signup' ? 'block' : 'none';
+  document.getElementById('authPassWrap').style.display = mode === 'reset' ? 'none' : 'block';
+  document.getElementById('authSubmitBtn').textContent =
+    mode === 'signin' ? 'Sign In' :
+    mode === 'signup' ? 'Create Account' : 'Reset Password';
+  document.getElementById('authAlert').style.display = 'none';
+}
+
+function showAuthAlert(msg, isError = true) {
+  const el = document.getElementById('authAlert');
+  el.style.display = 'block';
+  el.style.background = isError ? 'var(--crimson-bg)' : 'var(--emerald-bg)';
+  el.style.color = isError ? 'var(--crimson)' : 'var(--emerald)';
+  el.textContent = msg;
+}
+
+function getAccounts() {
+  try { return JSON.parse(localStorage.getItem('owl_accounts') || '[]'); } catch { return []; }
+}
+function saveAccounts(list) { localStorage.setItem('owl_accounts', JSON.stringify(list)); }
+
+function handleAuthSubmit() {
+  const email = document.getElementById('authEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('authPass').value.trim();
+  const name = document.getElementById('authName').value.trim();
+  if (!email || !email.includes('@')) return showAuthAlert('Please enter a valid email address.');
+
+  const accounts = getAccounts();
+  if (state.authMode === 'signup') {
+    if (!name) return showAuthAlert('Please enter your name.');
+    if (pass.length < 4) return showAuthAlert('Choose a password with at least 4 characters.');
+    if (accounts.some(a => a.email === email)) return showAuthAlert('An account with this email already exists.');
+    const user = { id: 'u_' + btoa(email).replace(/[^a-zA-Z0-9]/g, '').slice(0, 12), name, email, pass };
+    accounts.push(user); saveAccounts(accounts);
+    completeLogin(user);
+  } else if (state.authMode === 'signin') {
+    if (email === 'priyanshu@owlstudy.local') return loginDemo();
+    const found = accounts.find(a => a.email === email && a.pass === pass);
+    if (!found) return showAuthAlert('Invalid credentials. Use Demo Student or create a local account.');
+    completeLogin(found);
+  } else {
+    const idx = accounts.findIndex(a => a.email === email);
+    if (idx === -1) return showAuthAlert('No local account found for that email.');
+    accounts[idx].pass = 'owl2026'; saveAccounts(accounts);
+    showAuthAlert('Password reset to "owl2026". You can now sign in.', false);
+  }
+}
+
+function loginDemo() {
+  completeLogin({ id: 'priyanshu_demo', name: 'Priyanshu Sharma', email: 'priyanshu@owlstudy.local' });
+}
+
+function completeLogin(user) {
+  state.user = user;
+  localStorage.setItem('owl_active_session', JSON.stringify(user));
+  db.setUser(user.id);
+  db.seedIfEmpty();
+
+  const settings = db.getSettings();
+  document.body.classList.toggle('dark', settings.theme === 'dark');
+  state.focusDuration = settings.focusMin || 25;
+  state.shortDuration = settings.shortMin || 5;
+  state.longDuration = settings.longMin || 15;
+  state.remainingSec = state.focusDuration * 60;
+
+  document.getElementById('userNameChip').textContent = user.name;
+  document.getElementById('authScreen').style.display = 'none';
+  document.getElementById('appShell').classList.add('visible');
+  document.getElementById('miniDock').style.display = 'flex';
+  navigate('dashboard');
+}
+
+function signOut() {
+  state.timerRunning = false;
+  state.swRunning = false;
+  audio.setAmbient('none');
+  localStorage.removeItem('owl_active_session');
+  state.user = null;
+  document.getElementById('appShell').classList.remove('visible');
+  document.getElementById('miniDock').style.display = 'none';
+  document.getElementById('authScreen').style.display = 'grid';
+}
+
+// ============================================================================
+// 5. SHARED TIMER, FLIP CLOCK & STOPWATCH ENGINE
+// ============================================================================
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function setTimerPreset(name, fMin, sMin, lMin) {
+  state.presetName = name;
+  state.focusDuration = fMin;
+  state.shortDuration = sMin;
+  state.longDuration = lMin;
+  db.saveSettings({ focusMin: fMin, shortMin: sMin, longMin: lMin });
+  setTimerMode('focus');
+}
+
+function setTimerMode(mode) {
+  state.timerMode = mode;
+  state.timerRunning = false;
+  const mins = mode === 'focus' ? state.focusDuration : mode === 'short' ? state.shortDuration : state.longDuration;
+  state.remainingSec = mins * 60;
+  syncClockDisplays();
+  if (state.page === 'focus' || state.page === 'dashboard') renderCurrentView();
+}
+
+function toggleTimer() {
+  state.timerRunning = !state.timerRunning;
+  syncClockDisplays();
+  if (state.page === 'focus' || state.page === 'dashboard') renderCurrentView();
+}
+
+function resetTimer() { setTimerMode(state.timerMode); }
+
+function completeFocusSession() {
+  audio.playChime();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (state.timerMode === 'focus') {
+    const subjects = db.selectAll('subjects');
+    db.insert('focus_logs', {
+      date: todayStr,
+      minutes: state.focusDuration,
+      intent: state.sessionIntent || 'Deep Focus Block',
+      subject: subjects[0]?.name || 'General Study'
+    });
+    if (db.getSettings().browserNotify && 'Notification' in window && Notification.permission === 'granted') {
+      new Notification('Owl Study — Focus Complete', { body: `Logged ${state.focusDuration} minutes of focused study.` });
+    }
+    setTimerMode('short');
+  } else {
+    setTimerMode('focus');
+  }
+}
+
+function buildSplitCardHTML(id, val, sizeClass = '') {
+  const v = esc(val);
+  return `
+    <div class="split-card ${sizeClass}" id="${id}" data-val="${v}">
+      <div class="split-half split-top"><span class="st">${v}</span></div>
+      <div class="split-half split-bottom"><span class="sb">${v}</span></div>
+      <div class="split-half split-top split-leaf-top"><span class="lt">${v}</span></div>
+      <div class="split-half split-bottom split-leaf-bottom"><span class="lb">${v}</span></div>
+      <div class="split-axle"></div>
+    </div>
+  `;
+}
+
+function updateSplitCard(id, nextVal) {
+  const el = document.getElementById(id);
+  if (!el) return false;
+  const prevVal = el.getAttribute('data-val');
+  if (prevVal === nextVal) return false;
+
+  el.setAttribute('data-val', nextVal);
+  el.querySelector('.st').textContent = nextVal;
+  el.querySelector('.sb').textContent = prevVal;
+  el.querySelector('.lt').textContent = prevVal;
+  el.querySelector('.lb').textContent = nextVal;
+
+  el.classList.remove('flipping');
+  void el.offsetWidth;
+  el.classList.add('flipping');
+
+  clearTimeout(el._flipTimer);
+  el._flipTimer = setTimeout(() => {
+    el.querySelector('.sb').textContent = nextVal;
+    el.querySelector('.lt').textContent = nextVal;
+    el.classList.remove('flipping');
+  }, 470);
+  return true;
+}
+
+function syncClockDisplays() {
+  const now = new Date();
+  const use24 = db.getSettings().clock24h;
+  let hrs = now.getHours();
+  const ampm = hrs >= 12 ? 'PM' : 'AM';
+  if (!use24) hrs = hrs % 12 || 12;
+  const hh = String(hrs).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  const ss = String(now.getSeconds()).padStart(2, '0');
+
+  const dockClock = document.getElementById('dockClockText');
+  if (dockClock) dockClock.textContent = use24 ? `${hh}:${mm}:${ss}` : `${hh}:${mm} ${ampm}`;
+
+  const timerStr = formatMMSS(state.remainingSec);
+  const dockMini = document.getElementById('dockMiniTimer');
+  const dockBig = document.getElementById('dockBigTimer');
+  const dockBtn = document.getElementById('dockToggleBtn');
+  const dockPulse = document.getElementById('dockPulse');
+  const dockIntent = document.getElementById('dockIntentPreview');
+  const dockMode = document.getElementById('dockModeLabel');
+
+  if (dockMini) dockMini.textContent = timerStr;
+  if (dockBig) dockBig.textContent = timerStr;
+  if (dockBtn) dockBtn.textContent = state.timerRunning ? 'Pause' : 'Start';
+  if (dockPulse) dockPulse.classList.toggle('live', state.timerRunning);
+  if (dockIntent) dockIntent.textContent = state.sessionIntent || 'Focus on one concrete task';
+  if (dockMode) dockMode.textContent = state.timerMode === 'focus' ? 'FOCUS SESSION' : state.timerMode === 'short' ? 'SHORT BREAK' : 'LONG BREAK';
+
+  const liveFocusReadout = document.getElementById('liveFocusReadout');
+  if (liveFocusReadout) liveFocusReadout.textContent = timerStr;
+
+  const fMin = String(Math.floor(state.remainingSec / 60)).padStart(2, '0');
+  const fSec = String(state.remainingSec % 60).padStart(2, '0');
+  updateSplitCard('focusFlipM', fMin);
+  if (updateSplitCard('focusFlipS', fSec) && state.timerRunning) {
+    audio.playTick();
+  }
+
+  const liveSwReadout = document.getElementById('liveSwReadout');
+  if (liveSwReadout) liveSwReadout.textContent = formatMMSS(state.swSec);
+
+  const sMin = String(Math.floor(state.swSec / 60)).padStart(2, '0');
+  const sSec = String(state.swSec % 60).padStart(2, '0');
+  updateSplitCard('swFlipM', sMin);
+  if (updateSplitCard('swFlipS', sSec) && state.swRunning) {
+    audio.playTick();
+  }
+
+  const flipAmPm = document.getElementById('flipAmPm');
+  updateSplitCard('flipH', hh);
+  updateSplitCard('flipM', mm);
+  if (updateSplitCard('flipS', ss)) {
+    audio.playTick();
+  }
+  if (flipAmPm) flipAmPm.textContent = use24 ? '24H' : ampm;
+}
+
+setInterval(() => {
+  if (!state.user) return;
+  if (state.timerRunning) {
+    state.remainingSec--;
+    if (state.remainingSec <= 0) completeFocusSession();
+  }
+  if (state.swRunning) state.swSec++;
+  syncClockDisplays();
+}, 1000);
+
+// ============================================================================
+// 6. VIEW RENDERERS
+// ============================================================================
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderCurrentView() {
+  const root = document.getElementById('viewContainer');
+  const map = {
+    dashboard: renderDashboard,
+    analytics: renderAnalytics,
+    achievements: renderAchievements,
+    subjects: renderSubjects,
+    calendar: renderCalendar,
+    planner: renderPlanner,
+    revision: renderRevision,
+    exams: renderExams,
+    focus: renderFocusStudio,
+    tasks: () => renderTaskPage('task'),
+    homework: () => renderTaskPage('homework'),
+    notes: renderNotes,
+    flashcards: renderFlashcards,
+    mission: renderMissionControl,
+    scratchpad: renderScratchpad,
+    settings: renderSettings,
+    about: renderAbout
+  };
+  root.innerHTML = (map[state.page] || renderDashboard)();
+  syncClockDisplays();
+}
+
+// --- 1. DASHBOARD ---
+function renderDashboard() {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const settings = db.getSettings();
+  const logs = db.selectAll('focus_logs');
+  const todayMins = logs.filter(l => l.date === todayStr).reduce((acc, l) => acc + Number(l.minutes || 0), 0);
+  const goalPct = Math.min(100, Math.round((todayMins / (settings.dailyGoal || 120)) * 100));
+
+  const tasks = db.selectAll('tasks');
+  const doneTasks = tasks.filter(t => t.done).length;
+  const subjects = db.selectAll('subjects');
+  const cards = db.selectAll('flashcards');
+
+  const dueChapters = [];
+  subjects.forEach(sub => {
+    (sub.chapters || []).forEach(ch => {
+      if (!ch.done && (!ch.dueDate || ch.dueDate <= todayStr)) {
+        dueChapters.push({ subId: sub.id, subName: sub.name, color: sub.color, ...ch });
+      }
+    });
+  });
+  const dueCards = cards.filter(c => !c.dueDate || c.dueDate <= todayStr);
+
+  const weekDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - d.getDay() + i);
+    const iso = d.toISOString().slice(0, 10);
+    const mins = logs.filter(l => l.date === iso).reduce((s, l) => s + Number(l.minutes || 0), 0);
+    return { label: ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][i], day: d.getDate(), isToday: iso === todayStr, mins };
+  });
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:26px;">
+      <div>
+        <div class="kicker">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+        <h1 class="editorial" style="font-size: 42px; line-height: 1.06; margin-top: 4px;">${greeting}, ${esc(state.user.name.split(' ')[0])}.</h1>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn" onclick="navigate('focus', 'flip')">3D Flip Clock</button>
+        <button class="btn btn-solid" onclick="navigate('focus', 'pomodoro')">Start Focus Session</button>
+      </div>
+    </div>
+
+    <!-- Unified KPI Strip -->
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kicker">Today's Study</div>
+        <div class="mono" style="font-size: 24px; font-weight: 500; margin-top: 6px;">${todayMins}<span style="font-size:13px; color:var(--ink-3);"> / ${settings.dailyGoal}m</span></div>
+        <div style="font-size: 11.5px; color: var(--emerald); margin-top: 3px;">${goalPct}% of daily goal</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Due for Review</div>
+        <div class="mono" style="font-size: 24px; font-weight: 500; margin-top: 6px;">${dueChapters.length + dueCards.length} <span style="font-size:13px; color:var(--ink-3);">items</span></div>
+        <div style="font-size: 11.5px; color: var(--ink-2); margin-top: 3px;">${dueChapters.length} chapters · ${dueCards.length} flashcards</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Tasks Completed</div>
+        <div class="mono" style="font-size: 24px; font-weight: 500; margin-top: 6px;">${doneTasks}<span style="font-size:13px; color:var(--ink-3);"> / ${tasks.length}</span></div>
+        <div style="font-size: 11.5px; color: var(--ink-2); margin-top: 3px;">Tasks & homework</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Active Streak</div>
+        <div class="mono" style="font-size: 24px; font-weight: 500; margin-top: 6px;">5 <span style="font-size:13px; color:var(--ink-3);">days</span></div>
+        <div style="font-size: 11.5px; color: var(--ink-2); margin-top: 3px;">Daily consistency</div>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <!-- Daily Goal + Session Intent -->
+      <div class="panel c-7">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Daily Goal & Session Intent</div>
+            <div style="font-size: 12px; color: var(--ink-2);">Define one concrete goal before starting your focus block</div>
+          </div>
+          <span class="tag tag-muted mono">${goalPct}%</span>
+        </div>
+        <div class="bar-bg" style="margin-bottom: 16px;">
+          <div class="bar-fg" style="width: ${goalPct}%;"></div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input class="field" style="flex:1; min-width: 200px;" value="${esc(state.sessionIntent)}" onchange="state.sessionIntent = this.value; syncClockDisplays();" placeholder="What single milestone will you finish?">
+          <button class="btn btn-solid" onclick="navigate('focus', 'pomodoro')">Focus Now</button>
+        </div>
+      </div>
+
+      <!-- Focus Timer Card -->
+      <div class="panel c-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div class="panel-head" style="margin-bottom:8px;">
+          <div class="panel-title">Focus Timer</div>
+          <span class="tag tag-muted">${esc(state.presetName)}</span>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <div id="liveFocusReadout" class="mono" style="font-size: 38px; font-weight: 500; line-height: 1;">${formatMMSS(state.remainingSec)}</div>
+            <div style="font-size: 11.5px; color: var(--ink-2); margin-top: 6px;">${state.timerMode === 'focus' ? 'Focus Session' : 'Recovery Break'}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-solid" onclick="toggleTimer()">${state.timerRunning ? 'Pause' : 'Start'}</button>
+            <button class="btn" onclick="resetTimer()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spaced-Repetition Due Queue -->
+      <div class="panel c-6">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Spaced-Repetition Due Today</div>
+            <div style="font-size: 12px; color: var(--ink-2);">Chapters & flashcards scheduled for active recall</div>
+          </div>
+          <button class="btn" onclick="navigate('flashcards')">Review Deck</button>
+        </div>
+        <div class="list-divide">
+          ${dueChapters.length === 0 && dueCards.length === 0
+            ? `<div style="padding: 20px 0; text-align:center; color: var(--ink-3); font-size: 12.5px; border:none;">All spaced reviews completed for today.</div>`
+            : `
+              ${dueChapters.slice(0, 3).map(ch => `
+                <div>
+                  <button class="chk" onclick="completeDueChapter('${ch.subId}', '${ch.id}')" title="Mark reviewed">${SVG_CHECK}</button>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-weight: 500; font-size: 13px;">${esc(ch.title)}</div>
+                    <div style="font-size: 11.5px; color: var(--ink-2);">${esc(ch.subName)} · Chapter Review</div>
+                  </div>
+                  <span class="tag tag-blue">Chapter</span>
+                </div>
+              `).join('')}
+              ${dueCards.slice(0, 2).map(fc => `
+                <div style="cursor:pointer;" onclick="navigate('flashcards')">
+                  <span class="mono" style="font-size:10.5px; font-weight:600; color:var(--amber);">B${fc.box}</span>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-weight: 500; font-size: 13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(fc.front)}</div>
+                    <div style="font-size: 11.5px; color: var(--ink-2);">${esc(fc.subject)} · Leitner Box ${fc.box}</div>
+                  </div>
+                  <span class="tag tag-medium">Card</span>
+                </div>
+              `).join('')}
+            `
+          }
+        </div>
+      </div>
+
+      <!-- Upcoming Tasks & Quick Add -->
+      <div class="panel c-6">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Tasks & Homework</div>
+            <div style="font-size: 12px; color: var(--ink-2);">Upcoming deadlines and daily action items</div>
+          </div>
+          <button class="btn" onclick="navigate('tasks')">View All</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <input id="dashQuickTask" class="field" placeholder="Add a task and press Enter..." onkeydown="if(event.key==='Enter')quickAddDashTask()">
+          <button class="btn btn-solid" onclick="quickAddDashTask()">Add</button>
+        </div>
+        <div class="list-divide">
+          ${tasks.slice(0, 4).map(t => `
+            <div>
+              <button class="chk ${t.done ? 'on' : ''}" onclick="toggleTaskDone('${t.id}')">${SVG_CHECK}</button>
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight: 500; font-size: 13px; ${t.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(t.title)}</div>
+                <div style="font-size: 11.5px; color: var(--ink-2);">${esc(t.subject || 'General')} · ${t.kind === 'homework' ? 'Homework' : 'Task'}</div>
+              </div>
+              <span class="tag tag-${t.priority.toLowerCase()}">${t.priority}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Subject Syllabus Mastery -->
+      <div class="panel c-7">
+        <div class="panel-head">
+          <div class="panel-title">Syllabus Progress</div>
+          <button class="btn" onclick="navigate('subjects')">Subjects</button>
+        </div>
+        <div style="display:grid; gap:15px;">
+          ${subjects.map(sub => {
+            const total = (sub.chapters || []).length || 1;
+            const done = (sub.chapters || []).filter(c => c.done).length;
+            const pct = Math.round((done / total) * 100);
+            return `
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:500; margin-bottom:6px;">
+                  <span style="display:flex; align-items:center; gap:8px;">
+                    <span style="width:7px; height:7px; border-radius:50%; background:${sub.color};"></span>
+                    ${esc(sub.name)}
+                  </span>
+                  <span class="mono" style="font-size:11.5px; color:var(--ink-2);">${done}/${(sub.chapters || []).length} (${pct}%)</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar-fg" style="width:${pct}%; background:${sub.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Weekly Rhythm Strip -->
+      <div class="panel c-5">
+        <div class="panel-head">
+          <div class="panel-title">Weekly Rhythm</div>
+          <span style="font-size:11.5px; color:var(--ink-3);">Minutes logged</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:6px; margin-top: 8px;">
+          ${weekDays.map(d => `
+            <div style="text-align:center; padding:11px 3px; border-radius:8px; border:1px solid ${d.isToday ? 'var(--ink)' : 'var(--border)'}; background:${d.isToday ? 'var(--surface-2)' : 'transparent'};">
+              <div style="font-size:9.5px; font-weight:600; color:var(--ink-3);">${d.label}</div>
+              <div style="font-size:13.5px; font-weight:600; margin:5px 0;">${d.day}</div>
+              <div class="mono" style="font-size:10px; color:var(--ink-2);">${d.mins}m</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function quickAddDashTask() {
+  const input = document.getElementById('dashQuickTask');
+  const title = input.value.trim();
+  if (!title) return;
+  db.insert('tasks', { title, subject: 'General', priority: 'Medium', deadline: new Date().toISOString().slice(0, 10), kind: 'task', done: false });
+  renderCurrentView();
+}
+
+function toggleTaskDone(id) {
+  const task = db.selectAll('tasks').find(t => t.id === id);
+  if (!task) return;
+  const done = !task.done;
+  db.update('tasks', id, { done, completedDate: done ? new Date().toISOString().slice(0, 10) : null });
+  renderCurrentView();
+}
+
+function completeDueChapter(subId, chId) {
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  if (!sub) return;
+  const chapters = sub.chapters.map(c => c.id === chId ? { ...c, done: true, step: (c.step || 1) + 1 } : c);
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+
+// --- 2. FOCUS MODE (POMODORO + CUSTOM TIMER + 3D FLIP CLOCK + STOPWATCH + DISTRACTION PARK) ---
+function renderFocusStudio() {
+  const settings = db.getSettings();
+  const distractions = db.selectAll('distractions');
+  const fMin = String(Math.floor(state.remainingSec / 60)).padStart(2, '0');
+  const fSec = String(state.remainingSec % 60).padStart(2, '0');
+  const sMin = String(Math.floor(state.swSec / 60)).padStart(2, '0');
+  const sSec = String(state.swSec % 60).padStart(2, '0');
+
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+      <div>
+        <h1 class="editorial" style="font-size:34px; line-height:1.1;">Focus & Timekeeping</h1>
+        <div style="font-size:12.5px; color:var(--ink-2); margin-top:3px;">Switch between Timer & Breaks, 3D Flip Clock, and Stopwatch</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        ${state.focusTab !== 'flip' ? `
+          <button class="btn" onclick="state.timerFlipStyle = !state.timerFlipStyle; renderCurrentView();">
+            ${state.timerFlipStyle ? 'Display: 3D Flip' : 'Display: Minimal'}
+          </button>
+        ` : ''}
+        <div style="display:flex; background:var(--surface-2); padding:3px; border-radius:8px; border:1px solid var(--border);">
+          <button style="padding:6px 13px; border-radius:6px; font-size:12px; font-weight:500; ${state.focusTab==='pomodoro' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="state.focusTab='pomodoro'; renderCurrentView();">Timer & Breaks</button>
+          <button style="padding:6px 13px; border-radius:6px; font-size:12px; font-weight:500; ${state.focusTab==='flip' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="state.focusTab='flip'; renderCurrentView();">3D Flip Clock</button>
+          <button style="padding:6px 13px; border-radius:6px; font-size:12px; font-weight:500; ${state.focusTab==='stopwatch' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="state.focusTab='stopwatch'; renderCurrentView();">Stopwatch</button>
+        </div>
+      </div>
+    </div>
+
+    ${state.focusTab === 'flip' ? `
+      <div class="flip-board ${state.flipDim ? 'dim' : ''} ${state.flipZen ? 'zen' : ''}">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; max-width:760px; margin:0 auto 12px; flex-wrap:wrap; gap:8px;">
+          <span class="kicker" style="${state.flipDim ? 'color:#E2A86B;' : ''}">Mechanical Split-Flap Clock</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="db.saveSettings({clock24h: !db.getSettings().clock24h}); renderCurrentView();">${settings.clock24h ? '24-Hour' : '12-Hour'}</button>
+            <button class="btn" onclick="state.flipDim = !state.flipDim; renderCurrentView();">${state.flipDim ? 'Daylight Mode' : 'Night-Desk Dim'}</button>
+            <button class="btn" onclick="db.saveSettings({soundEnabled: !db.getSettings().soundEnabled}); renderCurrentView();">${settings.soundEnabled ? 'Flap Sound On' : 'Muted'}</button>
+            <button class="btn btn-solid" onclick="state.flipZen = !state.flipZen; renderCurrentView();">${state.flipZen ? 'Exit Fullscreen' : 'Zen Fullscreen'}</button>
+          </div>
+        </div>
+        <div class="flip-row">
+          ${buildSplitCardHTML('flipH', '00')}
+          <div class="mono" style="font-size:38px; color:var(--ink-3);">:</div>
+          ${buildSplitCardHTML('flipM', '00')}
+          <div class="mono" style="font-size:38px; color:var(--ink-3);">:</div>
+          ${buildSplitCardHTML('flipS', '00')}
+          <div id="flipAmPm" class="mono" style="font-size:15px; font-weight:600; align-self:flex-end; margin-bottom:14px;">AM</div>
+        </div>
+        <div style="font-size: 13px; opacity: 0.72;">
+          ${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+        </div>
+        <div style="margin-top: 22px; display:inline-flex; align-items:center; gap:12px; padding:7px 16px; border-radius:99px; border:1px solid rgba(128,128,128,0.2);">
+          <span style="font-size:12px;">Focus Timer: <span class="mono" style="font-weight:600;">${formatMMSS(state.remainingSec)}</span></span>
+          <button class="btn btn-solid" style="padding:4px 12px;" onclick="toggleTimer(); renderCurrentView();">${state.timerRunning ? 'Pause' : 'Start'}</button>
+        </div>
+      </div>
+    ` : state.focusTab === 'stopwatch' ? `
+      <div class="panel" style="max-width: 620px; margin: 0 auto; text-align:center; padding: 38px 24px;">
+        <div class="kicker">Open-Ended Stopwatch</div>
+        ${state.timerFlipStyle ? `
+          <div class="flip-row" style="margin: 22px 0;">
+            <div>
+              ${buildSplitCardHTML('swFlipM', sMin, 'md')}
+              <div class="kicker" style="margin-top:8px;">Minutes</div>
+            </div>
+            <div class="mono" style="font-size:34px; color:var(--ink-3); margin-bottom:20px;">:</div>
+            <div>
+              ${buildSplitCardHTML('swFlipS', sSec, 'md')}
+              <div class="kicker" style="margin-top:8px;">Seconds</div>
+            </div>
+          </div>
+        ` : `
+          <div id="liveSwReadout" class="mono" style="font-size: 68px; font-weight: 500; margin: 18px 0;">${formatMMSS(state.swSec)}</div>
+        `}
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-solid" style="padding:9px 22px;" onclick="state.swRunning = !state.swRunning; renderCurrentView();">${state.swRunning ? 'Pause' : 'Start'}</button>
+          <button class="btn" onclick="state.swLaps.unshift(formatMMSS(state.swSec)); renderCurrentView();">Record Lap</button>
+          <button class="btn" onclick="saveStopwatchToLog()">Log Minutes to Today</button>
+          <button class="btn" onclick="state.swRunning=false; state.swSec=0; state.swLaps=[]; renderCurrentView();">Reset</button>
+        </div>
+        ${state.swLaps.length > 0 ? `
+          <div style="margin-top: 26px; text-align:left;">
+            <div class="kicker" style="margin-bottom:8px;">Recorded Laps</div>
+            <div class="list-divide">
+              ${state.swLaps.map((lap, i) => `
+                <div style="justify-content:space-between;">
+                  <span style="font-weight:500;">Lap ${state.swLaps.length - i}</span>
+                  <span class="mono" style="font-weight:600;">${lap}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    ` : `
+      <div class="grid-12">
+        <div class="panel c-7" style="text-align:center; padding: 34px 24px;">
+          <div class="kicker">Cycle Presets & Custom Timer</div>
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin: 12px 0 14px;">
+            <button class="btn ${state.presetName === 'Classic 25/5' ? 'btn-solid' : ''}" onclick="setTimerPreset('Classic 25/5', 25, 5, 15)">Classic 25 / 5</button>
+            <button class="btn ${state.presetName === 'Deep 50/10' ? 'btn-solid' : ''}" onclick="setTimerPreset('Deep 50/10', 50, 10, 20)">Deep 50 / 10</button>
+            <button class="btn ${state.presetName === 'Ultra 90/15' ? 'btn-solid' : ''}" onclick="setTimerPreset('Ultra 90/15', 90, 15, 30)">Ultra 90 / 15</button>
+            <button class="btn ${state.customTimerOpen || state.presetName.startsWith('Custom') ? 'btn-solid' : ''}" onclick="state.customTimerOpen = !state.customTimerOpen; renderCurrentView();">Custom Set Timer</button>
+          </div>
+
+          ${state.customTimerOpen ? `
+            <div style="max-width:440px; margin: 0 auto 16px; padding:12px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:8px; align-items:end; text-align:left;">
+              <div>
+                <label class="kicker" style="display:block; margin-bottom:4px;">Focus (m)</label>
+                <input id="custFocusMin" class="field mono" type="number" min="1" max="240" value="${state.focusDuration}">
+              </div>
+              <div>
+                <label class="kicker" style="display:block; margin-bottom:4px;">Short (m)</label>
+                <input id="custShortMin" class="field mono" type="number" min="1" max="60" value="${state.shortDuration}">
+              </div>
+              <div>
+                <label class="kicker" style="display:block; margin-bottom:4px;">Long (m)</label>
+                <input id="custLongMin" class="field mono" type="number" min="1" max="90" value="${state.longDuration}">
+              </div>
+              <button class="btn btn-solid" onclick="applyCustomTimer()">Apply</button>
+            </div>
+          ` : ''}
+
+          <div style="display:inline-flex; background:var(--surface-2); padding:3px; border-radius:8px; border:1px solid var(--border); margin-bottom: 14px;">
+            <button style="padding:5px 12px; border-radius:6px; font-size:12px; ${state.timerMode==='focus' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="setTimerMode('focus')">Focus (${state.focusDuration}m)</button>
+            <button style="padding:5px 12px; border-radius:6px; font-size:12px; ${state.timerMode==='short' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="setTimerMode('short')">Short Break (${state.shortDuration}m)</button>
+            <button style="padding:5px 12px; border-radius:6px; font-size:12px; ${state.timerMode==='long' ? 'background:var(--surface); color:var(--ink); font-weight:600; box-shadow:var(--shadow-sm);' : 'color:var(--ink-2);'}" onclick="setTimerMode('long')">Long Break (${state.longDuration}m)</button>
+          </div>
+
+          ${state.timerFlipStyle ? `
+            <div class="flip-row" style="margin: 16px 0;">
+              <div>
+                ${buildSplitCardHTML('focusFlipM', fMin, 'md')}
+                <div class="kicker" style="margin-top:8px;">Minutes</div>
+              </div>
+              <div class="mono" style="font-size:34px; color:var(--ink-3); margin-bottom:20px;">:</div>
+              <div>
+                ${buildSplitCardHTML('focusFlipS', fSec, 'md')}
+                <div class="kicker" style="margin-top:8px;">Seconds</div>
+              </div>
+            </div>
+          ` : `
+            <div id="liveFocusReadout" class="mono" style="font-size: 72px; font-weight: 500; line-height: 1.05; margin: 10px 0;">${formatMMSS(state.remainingSec)}</div>
+          `}
+
+          <div style="max-width: 420px; margin: 14px auto;">
+            <label class="kicker" style="display:block; margin-bottom:5px;">Session Intent</label>
+            <input class="field" style="text-align:center;" value="${esc(state.sessionIntent)}" onchange="state.sessionIntent = this.value; syncClockDisplays();" placeholder="What single milestone will you finish?">
+          </div>
+          <div style="display:flex; justify-content:center; gap:8px; margin-top: 18px;">
+            <button class="btn btn-solid" style="padding: 10px 24px;" onclick="toggleTimer()">${state.timerRunning ? 'Pause Session' : 'Start Focus'}</button>
+            <button class="btn" style="padding: 10px 16px;" onclick="resetTimer()">Reset</button>
+          </div>
+          <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); display:flex; justify-content:center; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="kicker">Ambient Sound:</span>
+            <button class="btn ${audio.activeSound === 'none' ? 'btn-solid' : ''}" onclick="audio.setAmbient('none'); renderCurrentView();">Off</button>
+            <button class="btn ${audio.activeSound === 'rain' ? 'btn-solid' : ''}" onclick="audio.setAmbient('rain'); renderCurrentView();">Soft Rain</button>
+            <button class="btn ${audio.activeSound === 'brown' ? 'btn-solid' : ''}" onclick="audio.setAmbient('brown'); renderCurrentView();">Brown Noise</button>
+          </div>
+        </div>
+
+        <div class="panel c-5" style="display:flex; flex-direction:column;">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Distraction Park</div>
+              <div style="font-size:12px; color:var(--ink-2);">Capture stray thoughts without leaving focus</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <input id="distractionInput" class="field" placeholder="Park a stray thought..." onkeydown="if(event.key==='Enter')addDistraction()">
+            <button class="btn btn-solid" onclick="addDistraction()">Park</button>
+          </div>
+          <div class="list-divide" style="flex:1;">
+            ${distractions.length === 0
+              ? `<div style="padding:26px 0; text-align:center; color:var(--ink-3); font-size:12.5px; border:none;">No parked thoughts. Keep focusing on your primary goal.</div>`
+              : distractions.map(d => `
+                <div style="justify-content:space-between;">
+                  <span style="font-size:12.5px;">${esc(d.text)}</span>
+                  <div style="display:flex; gap:6px; flex-shrink:0;">
+                    <button class="tag tag-blue" onclick="promoteDistraction('${d.id}')">To Task</button>
+                    <button class="tag tag-muted" onclick="db.remove('distractions','${d.id}'); renderCurrentView();">Remove</button>
+                  </div>
+                </div>
+              `).join('')
+            }
+          </div>
+        </div>
+      </div>
+    `}
+  `;
+}
+
+function applyCustomTimer() {
+  const f = Math.max(1, Math.min(240, Number(document.getElementById('custFocusMin').value) || 25));
+  const s = Math.max(1, Math.min(60, Number(document.getElementById('custShortMin').value) || 5));
+  const l = Math.max(1, Math.min(90, Number(document.getElementById('custLongMin').value) || 15));
+  state.customTimerOpen = false;
+  setTimerPreset(`Custom ${f}/${s}`, f, s, l);
+}
+
+function addDistraction() {
+  const inp = document.getElementById('distractionInput');
+  if (!inp.value.trim()) return;
+  db.insert('distractions', { text: inp.value.trim() });
+  renderCurrentView();
+}
+function promoteDistraction(id) {
+  const item = db.selectAll('distractions').find(d => d.id === id);
+  if (!item) return;
+  db.insert('tasks', { title: item.text, subject: 'General', priority: 'Medium', deadline: new Date().toISOString().slice(0, 10), kind: 'task', done: false });
+  db.remove('distractions', id);
+  renderCurrentView();
+}
+function saveStopwatchToLog() {
+  const mins = Math.max(1, Math.round(state.swSec / 60));
+  db.insert('focus_logs', { date: new Date().toISOString().slice(0, 10), minutes: mins, intent: state.sessionIntent || 'Stopwatch Study Block', subject: 'General Study' });
+  state.swRunning = false; state.swSec = 0; state.swLaps = [];
+  audio.playChime();
+  navigate('dashboard');
+}
+
+// --- 3. SUBJECTS & SYLLABUS ---
+function renderSubjects() {
+  const subjects = db.selectAll('subjects');
+  const palette = ['#1D4ED8', '#15803D', '#B45309', '#BE123C', '#0369A1'];
+  return `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+      <div>
+        <h1 class="editorial" style="font-size:34px; line-height:1.1;">My Subjects</h1>
+        <div style="font-size:12.5px; color:var(--ink-2); margin-top:3px;">Organize chapters per subject and track syllabus completion</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input id="newSubInput" class="field" style="width:230px;" placeholder="New subject name...">
+        <button class="btn btn-solid" onclick="addNewSubject()">Add Subject</button>
+      </div>
+    </div>
+    <div class="grid-12">
+      ${subjects.map((sub, idx) => {
+        const chs = sub.chapters || [];
+        const doneCount = chs.filter(c => c.done).length;
+        const pct = chs.length ? Math.round((doneCount / chs.length) * 100) : 0;
+        return `
+          <div class="panel c-4" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="width:22px; height:3px; border-radius:99px; background:${sub.color || palette[idx % 5]};"></span>
+                <button style="font-size:11.5px; color:var(--ink-3);" onclick="db.remove('subjects','${sub.id}'); renderCurrentView();">Delete</button>
+              </div>
+              <div style="font-size:15.5px; font-weight:600; margin-bottom:3px;">${esc(sub.name)}</div>
+              <div style="font-size:12px; color:var(--ink-2); margin-bottom:12px;">${doneCount} of ${chs.length} chapters completed (${pct}%)</div>
+              <div class="bar-bg" style="margin-bottom:14px;">
+                <div class="bar-fg" style="width:${pct}%; background:${sub.color};"></div>
+              </div>
+              <div class="list-divide" style="margin-bottom:14px;">
+                ${chs.map(c => `
+                  <div style="padding:8px 2px; justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                      <button class="chk ${c.done ? 'on' : ''}" onclick="toggleChapter('${sub.id}','${c.id}')">${SVG_CHECK}</button>
+                      <span style="font-size:12.5px; flex:1; overflow-wrap:anywhere; ${c.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(c.title)}</span>
+                    </div>
+                    <button onclick="removeChapterFromSub('${sub.id}','${c.id}')" title="Remove chapter" style="width:22px; height:22px; border-radius:5px; display:grid; place-items:center; color:var(--ink-3); font-size:15px; line-height:1; flex-shrink:0;" onmouseover="this.style.background='var(--crimson-bg)'; this.style.color='var(--crimson)';" onmouseout="this.style.background='transparent'; this.style.color='var(--ink-3)';">&times;</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; padding-top:10px; border-top:1px solid var(--border);">
+              <input id="chInp_${sub.id}" class="field" style="padding:6px 10px; font-size:12px;" placeholder="Add chapter..." onkeydown="if(event.key==='Enter')addChapterToSub('${sub.id}')">
+              <button class="btn" style="padding:6px 11px;" onclick="addChapterToSub('${sub.id}')">Add</button>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function addNewSubject() {
+  const inp = document.getElementById('newSubInput');
+  const name = inp.value.trim();
+  if (!name) return;
+  const colors = ['#1D4ED8', '#15803D', '#B45309', '#BE123C'];
+  const count = db.selectAll('subjects').length;
+  db.insert('subjects', {
+    name,
+    color: colors[count % colors.length],
+    chapters: [{ id: 'ch_' + Date.now(), title: 'Unit 1 — Core Foundations', done: false, dueDate: new Date().toISOString().slice(0, 10), step: 1 }]
+  });
+  renderCurrentView();
+}
+function addChapterToSub(subId) {
+  const inp = document.getElementById('chInp_' + subId);
+  const title = inp.value.trim();
+  if (!title) return;
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  const chapters = [...(sub.chapters || []), { id: 'ch_' + Date.now(), title, done: false, dueDate: new Date().toISOString().slice(0, 10), step: 1 }];
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+function toggleChapter(subId, chId) {
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  const chapters = sub.chapters.map(c => c.id === chId ? { ...c, done: !c.done } : c);
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+function removeChapterFromSub(subId, chId) {
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  if (!sub) return;
+  const chapters = (sub.chapters || []).filter(c => c.id !== chId);
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+
+// --- 4. CALENDAR ---
+function renderCalendar() {
+  const sessions = db.selectAll('sessions');
+  const exams = db.selectAll('exams');
+  const y = state.calMonth.getFullYear();
+  const m = state.calMonth.getMonth();
+  const firstDay = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  let cells = '';
+  for (let i = 0; i < firstDay; i++) cells += `<div></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const daySessions = sessions.filter(s => s.date === iso);
+    const dayExams = exams.filter(e => e.date === iso);
+    cells += `
+      <div style="min-height:84px; padding:8px; border-radius:8px; border:1px solid ${iso === todayStr ? 'var(--ink)' : 'var(--border)'}; background:${iso === todayStr ? 'var(--surface-2)' : 'var(--bg)'};">
+        <div class="mono" style="font-size:11px; font-weight:600;">${d}</div>
+        ${daySessions.map(s => `<div style="margin-top:4px; padding:2px 6px; border-radius:4px; background:var(--blue-bg); color:var(--blue); font-size:10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(s.title)}</div>`).join('')}
+        ${dayExams.map(e => `<div style="margin-top:4px; padding:2px 6px; border-radius:4px; background:var(--crimson-bg); color:var(--crimson); font-size:10px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Exam: ${esc(e.name)}</div>`).join('')}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">${state.calMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</div>
+          <div style="font-size:12px; color:var(--ink-2);">Planned study sessions and upcoming exams</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="state.calMonth.setMonth(state.calMonth.getMonth()-1); renderCurrentView();">Previous</button>
+          <button class="btn" onclick="state.calMonth.setMonth(state.calMonth.getMonth()+1); renderCurrentView();">Next</button>
+          <button class="btn btn-solid" onclick="navigate('planner')">Schedule Session</button>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px; text-align:center; font-size:10.5px; font-weight:600; color:var(--ink-3); margin-bottom:8px;">
+        <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px;">${cells}</div>
+    </div>
+  `;
+}
+
+// --- 5. STUDY PLANNER ---
+function renderPlanner() {
+  const sessions = db.selectAll('sessions');
+  const subjects = db.selectAll('subjects');
+  const todayStr = new Date().toISOString().slice(0, 10);
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Study Planner</div>
+          <div style="font-size:12px; color:var(--ink-2);">Schedule study blocks by date and duration; checking off logs study minutes</div>
+        </div>
+        <button class="btn" onclick="navigate('calendar')">Open Calendar</button>
+      </div>
+      <div style="display:grid; grid-template-columns: 2fr 1.2fr 1fr 0.8fr auto; gap:8px; margin-bottom:16px;">
+        <input id="sessTitle" class="field" placeholder="Session topic (e.g. Graph Traversal)">
+        <select id="sessSub" class="field">
+          <option value="General Study">General Study</option>
+          ${subjects.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}
+        </select>
+        <input id="sessDate" class="field" type="date" value="${todayStr}">
+        <input id="sessDur" class="field" type="number" value="45" min="10" placeholder="Min">
+        <button class="btn btn-solid" onclick="addStudySession()">Plan</button>
+      </div>
+      <div class="list-divide">
+        ${sessions.map(s => `
+          <div>
+            <button class="chk ${s.done ? 'on' : ''}" onclick="togglePlannedSession('${s.id}')">${SVG_CHECK}</button>
+            <div style="flex:1;">
+              <div style="font-weight:500; font-size:13px; ${s.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(s.title)}</div>
+              <div style="font-size:11.5px; color:var(--ink-2);">${esc(s.subject || 'General')} · ${s.date} · ${s.duration} min</div>
+            </div>
+            <button style="font-size:11.5px; color:var(--ink-3);" onclick="db.remove('sessions','${s.id}'); renderCurrentView();">Remove</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function addStudySession() {
+  const title = document.getElementById('sessTitle').value.trim();
+  const subject = document.getElementById('sessSub').value;
+  const date = document.getElementById('sessDate').value;
+  const duration = Number(document.getElementById('sessDur').value) || 45;
+  if (!title || !date) return;
+  db.insert('sessions', { title, subject, date, duration, done: false });
+  renderCurrentView();
+}
+function togglePlannedSession(id) {
+  const sess = db.selectAll('sessions').find(s => s.id === id);
+  if (!sess) return;
+  const done = !sess.done;
+  db.update('sessions', id, { done });
+  if (done) {
+    db.insert('focus_logs', { date: sess.date, minutes: sess.duration, intent: sess.title, subject: sess.subject || 'Planned Session' });
+  }
+  renderCurrentView();
+}
+
+// --- 6. SPACED REVISION PLANNER ---
+function renderRevision() {
+  const subjects = db.selectAll('subjects');
+  const intervals = [1, 3, 7, 14, 30];
+  const rows = [];
+  subjects.forEach(sub => {
+    (sub.chapters || []).forEach(ch => {
+      rows.push({ subId: sub.id, subName: sub.name, color: sub.color, ...ch });
+    });
+  });
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Spaced-Repetition Revision Planner</div>
+          <div style="font-size:12px; color:var(--ink-2);">Intervals advance automatically: 1 day → 3 days → 7 days → 14 days → 30 days</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: 2fr 1.2fr 1fr auto; gap:8px; margin-bottom:16px;">
+        <input id="revTopicInp" class="field" placeholder="Topic or chapter to schedule for revision..." onkeydown="if(event.key==='Enter')addRevisionTopic()">
+        <select id="revSubSel" class="field">
+          ${subjects.length === 0 ? `<option value="new">General Revision</option>` : subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')}
+        </select>
+        <input id="revDueInp" class="field" type="date" value="${new Date().toISOString().slice(0, 10)}">
+        <button class="btn btn-solid" onclick="addRevisionTopic()">Add Topic</button>
+      </div>
+      <div class="list-divide">
+        ${rows.length === 0
+          ? `<div style="padding:26px 0; text-align:center; color:var(--ink-3); border:none;">No revision topics scheduled yet. Add a topic above.</div>`
+          : rows.map(r => {
+              const step = r.step || 1;
+              const nextDays = intervals[Math.min(intervals.length - 1, step)];
+              return `
+                <div>
+                  <button class="chk ${r.done ? 'on' : ''}" onclick="advanceRevisionChapter('${r.subId}','${r.id}')">${SVG_CHECK}</button>
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-weight:500; font-size:13px;">${esc(r.title)}</div>
+                    <div style="font-size:11.5px; color:var(--ink-2);">${esc(r.subName)} · Pass ${step} · Next interval: +${nextDays}d</div>
+                  </div>
+                  <span class="tag tag-muted mono">Due ${r.dueDate || 'Today'}</span>
+                  <button class="btn" style="padding:5px 10px;" onclick="advanceRevisionChapter('${r.subId}','${r.id}')">Complete Review</button>
+                  <button style="color:var(--ink-3); font-size:11.5px; padding:4px 8px;" onclick="removeRevisionChapter('${r.subId}','${r.id}')">Remove</button>
+                </div>
+              `;
+            }).join('')
+        }
+      </div>
+    </div>
+  `;
+}
+
+function addRevisionTopic() {
+  const title = document.getElementById('revTopicInp').value.trim();
+  if (!title) return;
+  const subVal = document.getElementById('revSubSel').value;
+  const dueDate = document.getElementById('revDueInp').value || new Date().toISOString().slice(0, 10);
+  const newItem = { id: 'ch_' + Date.now(), title, done: false, dueDate, step: 1 };
+
+  let sub = db.selectAll('subjects').find(s => s.id === subVal);
+  if (!sub) {
+    db.insert('subjects', { name: 'General Revision', color: '#1D4ED8', chapters: [newItem] });
+  } else {
+    db.update('subjects', sub.id, { chapters: [...(sub.chapters || []), newItem] });
+  }
+  renderCurrentView();
+}
+
+function removeRevisionChapter(subId, chId) {
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  if (!sub) return;
+  const chapters = (sub.chapters || []).filter(c => c.id !== chId);
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+
+function advanceRevisionChapter(subId, chId) {
+  const intervals = [1, 3, 7, 14, 30];
+  const sub = db.selectAll('subjects').find(s => s.id === subId);
+  if (!sub) return;
+  const chapters = sub.chapters.map(c => {
+    if (c.id !== chId) return c;
+    const nextStep = Math.min(5, (c.step || 1) + 1);
+    const addDays = intervals[nextStep - 1];
+    const nextDue = new Date(Date.now() + addDays * 86400000).toISOString().slice(0, 10);
+    return { ...c, step: nextStep, dueDate: nextDue };
+  });
+  db.update('subjects', subId, { chapters });
+  renderCurrentView();
+}
+
+// --- 7. EXAM COUNTDOWN ---
+function renderExams() {
+  const exams = db.selectAll('exams');
+  const todayMidnight = new Date(new Date().toDateString());
+  return `
+    <div class="panel" style="margin-bottom:18px;">
+      <div class="panel-head"><div class="panel-title">Add Exam Countdown</div></div>
+      <div style="display:grid; grid-template-columns: 2fr 1.4fr 1fr auto; gap:8px;">
+        <input id="exName" class="field" placeholder="Exam title (e.g. End-Sem Operating Systems)">
+        <input id="exSub" class="field" placeholder="Subject">
+        <input id="exDate" class="field" type="date">
+        <button class="btn btn-solid" onclick="addExamItem()">Add Exam</button>
+      </div>
+    </div>
+    <div class="grid-12">
+      ${exams.map(ex => {
+        const diff = Math.ceil((new Date(ex.date + 'T00:00:00') - todayMidnight) / 86400000);
+        return `
+          <div class="panel c-4">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-muted">${esc(ex.subject || 'Exam')}</span>
+              <button style="font-size:11.5px; color:var(--ink-3);" onclick="db.remove('exams','${ex.id}'); renderCurrentView();">Remove</button>
+            </div>
+            <div style="font-size:15.5px; font-weight:600; margin: 12px 0 3px;">${esc(ex.name)}</div>
+            <div style="font-size:12px; color:var(--ink-2); margin-bottom:14px;">Scheduled: ${ex.date}</div>
+            <div class="mono" style="font-size:24px; font-weight:500; color:${diff <= 5 ? 'var(--crimson)' : 'var(--emerald)'};">
+              ${diff > 0 ? `${diff} days left` : diff === 0 ? 'Today' : 'Completed'}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function addExamItem() {
+  const name = document.getElementById('exName').value.trim();
+  const subject = document.getElementById('exSub').value.trim();
+  const date = document.getElementById('exDate').value;
+  if (!name || !date) return;
+  db.insert('exams', { name, subject: subject || 'General', date });
+  renderCurrentView();
+}
+
+// --- 8 & 9. TASKS & HOMEWORK ---
+function renderTaskPage(kindFilter) {
+  const all = db.selectAll('tasks').filter(t => t.kind === kindFilter);
+  const subjects = db.selectAll('subjects');
+  const list = all.filter(t => {
+    if (state.taskFilter === 'active') return !t.done;
+    if (state.taskFilter === 'done') return t.done;
+    return true;
+  });
+
+  return `
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">${kindFilter === 'homework' ? 'Homework & Assignments' : 'Study Tasks'}</div>
+          <div style="font-size:12px; color:var(--ink-2);">${kindFilter === 'homework' ? 'Track graded assignments and submission deadlines' : 'Break daily study goals into actionable items'}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          ${['all', 'active', 'done'].map(f => `
+            <button class="btn ${state.taskFilter === f ? 'btn-solid' : ''}" onclick="state.taskFilter='${f}'; renderCurrentView();">
+              ${f === 'all' ? 'All' : f === 'active' ? 'In Progress' : 'Completed'}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 2fr 1.2fr 1fr 1fr auto; gap:8px; margin-bottom:16px;">
+        <input id="tTitle" class="field" placeholder="${kindFilter === 'homework' ? 'Assignment title...' : 'Task title...'}">
+        <select id="tSubject" class="field">
+          <option value="General">General</option>
+          ${subjects.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}
+        </select>
+        <input id="tDate" class="field" type="date" value="${new Date().toISOString().slice(0, 10)}">
+        <select id="tPriority" class="field">
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+          <option value="Low">Low</option>
+        </select>
+        <button class="btn btn-solid" onclick="createItem('${kindFilter}')">Add</button>
+      </div>
+
+      <div class="list-divide">
+        ${list.length === 0 ? `<div style="padding:26px 0; text-align:center; color:var(--ink-3); border:none;">No items in this view.</div>` : list.map(t => `
+          <div>
+            <button class="chk ${t.done ? 'on' : ''}" onclick="toggleTaskDone('${t.id}')">${SVG_CHECK}</button>
+            <div style="flex:1; min-width:0;">
+              <div style="font-weight:500; ${t.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(t.title)}</div>
+              <div style="font-size:11.5px; color:var(--ink-2);">
+                ${esc(t.subject)} · Due ${t.deadline || 'Today'} ${t.completedDate ? `· Completed ${t.completedDate}` : ''}
+              </div>
+            </div>
+            <span class="tag tag-${t.priority.toLowerCase()}">${t.priority}</span>
+            <button style="color:var(--ink-3); font-size:11.5px; padding:4px 8px;" onclick="db.remove('tasks','${t.id}'); renderCurrentView();">Remove</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function createItem(kind) {
+  const title = document.getElementById('tTitle').value.trim();
+  if (!title) return;
+  db.insert('tasks', {
+    title,
+    subject: document.getElementById('tSubject').value,
+    deadline: document.getElementById('tDate').value || new Date().toISOString().slice(0, 10),
+    priority: document.getElementById('tPriority').value,
+    kind,
+    done: false
+  });
+  renderCurrentView();
+}
+
+// --- 10. NOTES WITH CHECKLISTS ---
+function renderNotes() {
+  const notes = db.selectAll('notes');
+  return `
+    <div class="grid-12">
+      <div class="panel c-5">
+        <div class="panel-head"><div class="panel-title">New Study Note</div></div>
+        <div style="display:grid; gap:10px;">
+          <input id="noteTitleInp" class="field" placeholder="Note title...">
+          <input id="noteSubInp" class="field" placeholder="Subject tag...">
+          <textarea id="noteBodyInp" class="field" rows="6" placeholder="Write structured key takeaways..."></textarea>
+          <input id="noteCheckInp" class="field" placeholder="Optional checklist item...">
+          <button class="btn btn-solid" onclick="saveNewNote()">Save Note</button>
+        </div>
+      </div>
+      <div class="c-7" style="display:grid; gap:14px; align-content:start;">
+        ${notes.map(n => `
+          <div class="panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="tag tag-muted">${esc(n.subject || 'Note')}</span>
+              <button style="font-size:11.5px; color:var(--ink-3);" onclick="db.remove('notes','${n.id}'); renderCurrentView();">Delete</button>
+            </div>
+            <div style="font-size:15.5px; font-weight:600; margin-bottom:6px;">${esc(n.title)}</div>
+            <p style="font-size:13px; color:var(--ink-2); white-space:pre-wrap; line-height:1.65;">${esc(n.content)}</p>
+            ${(n.checklist || []).length > 0 ? `
+              <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:grid; gap:6px;">
+                ${n.checklist.map((item, idx) => `
+                  <div style="display:flex; align-items:center; gap:8px; font-size:12.5px;">
+                    <button class="chk ${item.done ? 'on' : ''}" onclick="toggleNoteCheck('${n.id}', ${idx})">${SVG_CHECK}</button>
+                    <span style="${item.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(item.text)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function saveNewNote() {
+  const title = document.getElementById('noteTitleInp').value.trim();
+  const content = document.getElementById('noteBodyInp').value.trim();
+  const subject = document.getElementById('noteSubInp').value.trim() || 'General';
+  const checkLine = document.getElementById('noteCheckInp').value.trim();
+  if (!title || !content) return;
+  const checklist = checkLine ? [{ text: checkLine, done: false }] : [];
+  db.insert('notes', { title, subject, content, checklist, updatedAt: new Date().toISOString().slice(0, 10) });
+  renderCurrentView();
+}
+
+function toggleNoteCheck(noteId, idx) {
+  const note = db.selectAll('notes').find(n => n.id === noteId);
+  if (!note) return;
+  const checklist = (note.checklist || []).map((c, i) => i === idx ? { ...c, done: !c.done } : c);
+  db.update('notes', noteId, { checklist });
+  renderCurrentView();
+}
+
+// --- 11. FLASHCARDS WITH ADD, REMOVE, NAVIGATION & ACTIVE-RECALL SELF-RATING ---
+function renderFlashcards() {
+  const cards = db.selectAll('flashcards');
+  const subjects = db.selectAll('subjects');
+  if (cards.length === 0) {
+    state.cardIndex = 0;
+    state.cardFlipped = false;
+  } else if (state.cardIndex >= cards.length || state.cardIndex < 0) {
+    state.cardIndex = 0;
+  }
+  const card = cards[state.cardIndex];
+
+  return `
+    <div class="grid-12">
+      <div class="panel c-7" style="text-align:center;">
+        <div class="panel-head">
+          <div class="panel-title">Spaced-Repetition Flashcards</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="tag tag-muted mono">${cards.length ? `${state.cardIndex + 1} / ${cards.length}` : '0 Cards'}</span>
+            ${card ? `<button class="btn btn-danger" style="padding:3px 9px; font-size:11px;" onclick="removeFlashcard('${card.id}')">Remove Card</button>` : ''}
+          </div>
+        </div>
+        ${card ? `
+          <div onclick="state.cardFlipped = !state.cardFlipped; renderCurrentView();" style="height:250px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2); padding:22px 26px; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; margin: 8px 0 16px; overflow:hidden;">
+            <div class="kicker" style="flex-shrink:0;">${esc(card.subject)} · Leitner Box ${card.box} · Due ${card.dueDate || 'Today'}</div>
+            <div onclick="if(this.scrollHeight > this.clientHeight) event.stopPropagation();" style="flex:1; overflow-y:auto; display:flex; align-items:center; justify-content:center; margin:12px 0; padding:0 6px; width:100%;">
+              <div style="font-size:17px; font-weight:500; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; word-break:break-word; max-width:100%; margin:auto;">${esc(state.cardFlipped ? card.back : card.front)}</div>
+            </div>
+            <div style="font-size:11.5px; color:var(--ink-3); flex-shrink:0;">
+              ${state.cardFlipped ? 'Scroll if long · Click header/footer to flip back' : 'Click card to reveal answer'}
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="stepFlashcard(-1)">Previous</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-danger" onclick="rateFlashcard('${card.id}', 'again')">Again (Box 1)</button>
+              <button class="btn" onclick="rateFlashcard('${card.id}', 'hard')">Hard (+2 Days)</button>
+              <button class="btn btn-solid" onclick="rateFlashcard('${card.id}', 'good')">Good (Box ${Math.min(5, card.box + 1)})</button>
+            </div>
+            <button class="btn" onclick="stepFlashcard(1)">Next</button>
+          </div>
+        ` : `<div style="padding:44px 16px; color:var(--ink-3);">No flashcards in your deck yet. Use the form on the right to add one.</div>`}
+      </div>
+
+      <div class="panel c-5">
+        <div class="panel-head"><div class="panel-title">Add New Flashcard</div></div>
+        <div style="display:grid; gap:10px;">
+          <div>
+            <label class="kicker" style="display:block; margin-bottom:4px;">Subject</label>
+            <input id="fcSub" class="field" list="fcSubjectList" placeholder="e.g. Database Management Systems">
+            <datalist id="fcSubjectList">
+              ${subjects.map(s => `<option value="${esc(s.name)}">`).join('')}
+            </datalist>
+          </div>
+          <div>
+            <label class="kicker" style="display:block; margin-bottom:4px;">Front (Question / Prompt)</label>
+            <textarea id="fcFront" class="field" rows="3" placeholder="Enter question or concept..."></textarea>
+          </div>
+          <div>
+            <label class="kicker" style="display:block; margin-bottom:4px;">Back (Answer)</label>
+            <textarea id="fcBack" class="field" rows="3" placeholder="Enter concise answer..."></textarea>
+          </div>
+          <button class="btn btn-solid" style="width:100%;" onclick="addNewFlashcard()">Add Flashcard to Deck</button>
+        </div>
+      </div>
+
+      <div class="panel c-12">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">All Flashcards in Deck (${cards.length})</div>
+            <div style="font-size:12px; color:var(--ink-2);">Click any card to practice it or remove cards you no longer need</div>
+          </div>
+        </div>
+        <div class="list-divide">
+          ${cards.length === 0
+            ? `<div style="padding:20px 0; text-align:center; color:var(--ink-3); border:none;">Deck is empty.</div>`
+            : cards.map((c, idx) => `
+              <div style="justify-content:space-between;">
+                <div style="flex:1; min-width:0; cursor:pointer;" onclick="state.cardIndex=${idx}; state.cardFlipped=false; renderCurrentView();">
+                  <div style="font-weight:500; font-size:13px; overflow-wrap:anywhere; word-break:break-word;">${esc(c.front)}</div>
+                  <div style="font-size:11.5px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(c.back)}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                  <span class="tag tag-muted">${esc(c.subject)}</span>
+                  <span class="tag tag-blue mono">Box ${c.box}</span>
+                  <button class="btn btn-danger" style="padding:4px 9px; font-size:11px;" onclick="removeFlashcard('${c.id}')">Remove</button>
+                </div>
+              </div>
+            `).join('')
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function stepFlashcard(delta) {
+  const len = db.selectAll('flashcards').length;
+  if (!len) return;
+  state.cardIndex = (state.cardIndex + delta + len) % len;
+  state.cardFlipped = false;
+  renderCurrentView();
+}
+
+function rateFlashcard(id, rating) {
+  const cards = db.selectAll('flashcards');
+  const card = cards.find(c => c.id === id);
+  if (!card) return;
+  const intervals = [0, 1, 3, 7, 14, 30];
+  let nextBox = card.box || 1;
+  let addDays = 0;
+  if (rating === 'again') { nextBox = 1; addDays = 0; }
+  else if (rating === 'hard') { addDays = 2; }
+  else { nextBox = Math.min(5, nextBox + 1); addDays = intervals[nextBox]; }
+
+  const dueDate = new Date(Date.now() + addDays * 86400000).toISOString().slice(0, 10);
+  db.update('flashcards', id, { box: nextBox, dueDate, reviews: (card.reviews || 0) + 1 });
+  state.cardFlipped = false;
+  if (cards.length > 0) state.cardIndex = (state.cardIndex + 1) % cards.length;
+  renderCurrentView();
+}
+
+function addNewFlashcard() {
+  const frontEl = document.getElementById('fcFront');
+  const backEl = document.getElementById('fcBack');
+  const subEl = document.getElementById('fcSub');
+  const front = frontEl ? frontEl.value.trim() : '';
+  const back = backEl ? backEl.value.trim() : '';
+  const subject = (subEl && subEl.value.trim()) ? subEl.value.trim() : 'General';
+  if (!front || !back) {
+    if (frontEl && !front) frontEl.focus();
+    else if (backEl && !back) backEl.focus();
+    return;
+  }
+  db.insert('flashcards', {
+    subject,
+    front,
+    back,
+    box: 1,
+    dueDate: new Date().toISOString().slice(0, 10),
+    reviews: 0
+  });
+  state.cardIndex = 0;
+  state.cardFlipped = false;
+  renderCurrentView();
+}
+
+function removeFlashcard(id) {
+  db.remove('flashcards', id);
+  const remaining = db.selectAll('flashcards').length;
+  if (state.cardIndex >= remaining) state.cardIndex = Math.max(0, remaining - 1);
+  state.cardFlipped = false;
+  renderCurrentView();
+}
+
+// --- 12. ANALYTICS ---
+function renderAnalytics() {
+  const logs = db.selectAll('focus_logs');
+  const totalMins = logs.reduce((s, l) => s + Number(l.minutes || 0), 0);
+  const last7 = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 86400000);
+    const iso = d.toISOString().slice(0, 10);
+    const mins = logs.filter(l => l.date === iso).reduce((s, l) => s + Number(l.minutes || 0), 0);
+    return { label: d.toLocaleDateString('en-US', { weekday: 'short' }), mins };
+  });
+  const maxM = Math.max(120, ...last7.map(x => x.mins));
+
+  return `
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kicker">Total Logged Focus</div>
+        <div class="mono" style="font-size:26px; font-weight:500; margin-top:6px;">${Math.floor(totalMins / 60)}h ${totalMins % 60}m</div>
+        <div style="font-size:11.5px; color:var(--emerald); margin-top:3px;">Across ${logs.length} sessions</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Flashcard Reviews</div>
+        <div class="mono" style="font-size:26px; font-weight:500; margin-top:6px;">${db.selectAll('flashcards').reduce((s, c) => s + (c.reviews || 0), 0)}</div>
+        <div style="font-size:11.5px; color:var(--ink-2); margin-top:3px;">Active recall repetitions</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Tasks Completed</div>
+        <div class="mono" style="font-size:26px; font-weight:500; margin-top:6px;">${db.selectAll('tasks').filter(t => t.done).length}</div>
+        <div style="font-size:11.5px; color:var(--ink-2); margin-top:3px;">Tasks & homework finished</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">Best Streak</div>
+        <div class="mono" style="font-size:26px; font-weight:500; margin-top:6px;">8 days</div>
+        <div style="font-size:11.5px; color:var(--ink-2); margin-top:3px;">Consistent study habit</div>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <div class="panel c-8">
+        <div class="panel-head">
+          <div class="panel-title">7-Day Study Time</div>
+          <span style="font-size:11.5px; color:var(--ink-3);">Minutes from focus_logs</span>
+        </div>
+        <div style="height: 195px; display:flex; align-items:flex-end; gap:14px; padding-top:18px;">
+          ${last7.map(item => `
+            <div style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:7px;">
+              <span class="mono" style="font-size:10px; color:var(--ink-3);">${item.mins}m</span>
+              <div style="width:100%; max-width:36px; height:${Math.max(6, Math.round((item.mins / maxM) * 140))}px; border-radius:5px 5px 2px 2px; background:var(--ink);"></div>
+              <span style="font-size:11px; font-weight:500; color:var(--ink-2);">${item.label}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="panel c-4">
+        <div class="panel-head"><div class="panel-title">Recent Focus Logs</div></div>
+        <div class="list-divide">
+          ${logs.slice(0, 5).map(l => `
+            <div style="justify-content:space-between;">
+              <div style="min-width:0;">
+                <div style="font-weight:500; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(l.intent)}</div>
+                <div style="font-size:10.5px; color:var(--ink-3);">${l.date}</div>
+              </div>
+              <span class="tag tag-muted mono">${l.minutes}m</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// --- 13. ACHIEVEMENTS ---
+function renderAchievements() {
+  const totalMins = db.selectAll('focus_logs').reduce((s, l) => s + Number(l.minutes || 0), 0);
+  const doneTasks = db.selectAll('tasks').filter(t => t.done).length;
+  const reviews = db.selectAll('flashcards').reduce((s, c) => s + (c.reviews || 0), 0);
+  const notesCount = db.selectAll('notes').length;
+  const subjects = db.selectAll('subjects');
+  const doneChapters = subjects.reduce((acc, s) => acc + (s.chapters || []).filter(c => c.done).length, 0);
+  const mc = mcGetData();
+
+  const badges = [
+    { code: '01', title: 'First Flame', desc: 'Maintain a 3-day study streak', progress: `${mc.streak} / 3 days`, unlocked: mc.streak >= 3 },
+    { code: '02', title: 'Deep Focus Initiate', desc: 'Log 120 minutes of focused study', progress: `${totalMins} / 120 min`, unlocked: totalMins >= 120 },
+    { code: '03', title: 'Task Tamer', desc: 'Complete 5 study tasks or assignments', progress: `${doneTasks} / 5 tasks`, unlocked: doneTasks >= 5 },
+    { code: '04', title: 'Active Recall Apprentice', desc: 'Complete 10 flashcard reviews', progress: `${reviews} / 10 reviews`, unlocked: reviews >= 10 },
+    { code: '05', title: 'Syllabus Trailblazer', desc: 'Master 5 chapters across your subjects', progress: `${doneChapters} / 5 chapters`, unlocked: doneChapters >= 5 },
+    { code: '06', title: 'Scholarly Scribe', desc: 'Create 3 structured study notes', progress: `${notesCount} / 3 notes`, unlocked: notesCount >= 3 },
+    { code: '07', title: 'Mission Commander', desc: 'Reach Level 3 in Owl Mission Control', progress: `Level ${Math.floor(mc.xp / 250) + 1} / 3`, unlocked: (Math.floor(mc.xp / 250) + 1) >= 3 },
+    { code: '08', title: 'Marathon Scholar', desc: 'Accumulate 500 total study minutes', progress: `${totalMins} / 500 min`, unlocked: totalMins >= 500 }
+  ];
+  return `
+    <div class="grid-12">
+      ${badges.map(b => `
+        <div class="panel c-3" style="opacity:${b.unlocked ? 1 : 0.72};">
+          <div class="mono" style="font-size:11px; color:var(--ink-3); margin-bottom:10px;">MILESTONE ${b.code}</div>
+          <div style="font-size:15.5px; font-weight:600; margin-bottom:4px;">${b.title}</div>
+          <p style="font-size:12.5px; color:var(--ink-2); margin-bottom:14px;">${b.desc}</p>
+          <span class="tag ${b.unlocked ? 'tag-low' : 'tag-muted'}">${b.unlocked ? 'Unlocked' : b.progress}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// --- 14. OWL MISSION CONTROL (INDEPENDENT LOCALSTORAGE MODULE) ---
+const MC_STORE_PREFIX = 'owl_mission_control_v1_';
+
+function mcGetData() {
+  const uid = (state.user && state.user.id) ? state.user.id : 'guest';
+  const key = MC_STORE_PREFIX + uid;
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const d2 = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
+  const d3 = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10);
+  const d4 = new Date(Date.now() - 4 * 86400000).toISOString().slice(0, 10);
+  const d5 = new Date(Date.now() - 5 * 86400000).toISOString().slice(0, 10);
+  const d6 = new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10);
+
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.missions)) return mcCheckWeeklyStreakReset(parsed);
+    }
+  } catch {}
+  if (localStorage.getItem(`owl_sql_${uid}_initialized`)) {
+    const blankMc = { xp: 0, streak: 0, lastActiveDate: '', claimedDates: [], missions: [], dailyStudyMins: {}, historyLog: [] };
+    localStorage.setItem(key, JSON.stringify(blankMc));
+    return blankMc;
+  }
+
+  const seed = {
+    xp: 640,
+    streak: 6,
+    lastActiveDate: yesterdayStr,
+    claimedDates: [d6, d5, d4, d3, d2, yesterdayStr],
+    missions: [
+      { id: 'm1', title: 'Complete 2 Deep-Focus Blocks on Core Algorithms', deadline: todayStr + 'T18:00', xp: 120, done: true, completedDate: todayStr },
+      { id: 'm2', title: 'Solve 15 Practice Problems Without Notes', deadline: todayStr + 'T20:30', xp: 100, done: false, completedDate: null },
+      { id: 'm3', title: 'Review & Summarize Today’s Lecture Concepts', deadline: todayStr + 'T22:00', xp: 80, done: false, completedDate: null }
+    ],
+    dailyStudyMins: {
+      [d6]: 95,
+      [d5]: 110,
+      [d4]: 80,
+      [d3]: 135,
+      [d2]: 120,
+      [yesterdayStr]: 105,
+      [todayStr]: 125
+    },
+    historyLog: [
+      { date: d6, completed: 3, total: 3, xpEarned: 280 },
+      { date: d5, completed: 2, total: 3, xpEarned: 200 },
+      { date: d4, completed: 2, total: 2, xpEarned: 180 },
+      { date: d3, completed: 4, total: 4, xpEarned: 360 },
+      { date: d2, completed: 3, total: 4, xpEarned: 270 },
+      { date: yesterdayStr, completed: 3, total: 3, xpEarned: 290 }
+    ]
+  };
+  localStorage.setItem(key, JSON.stringify(seed));
+  return seed;
+}
+
+function mcSaveData(data) {
+  const uid = (state.user && state.user.id) ? state.user.id : 'guest';
+  localStorage.setItem(MC_STORE_PREFIX + uid, JSON.stringify(data));
+}
+
+function mcCheckWeeklyStreakReset(mc) {
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (!Array.isArray(mc.claimedDates)) mc.claimedDates = [];
+  if (typeof mc.completedCycles !== 'number') mc.completedCycles = 0;
+
+  // If 7 days were reached on a prior day, refresh streak for the new 7-day cycle
+  if (mc.streak >= 7 && mc.lastActiveDate && mc.lastActiveDate !== todayStr) {
+    mc.completedCycles += 1;
+    mc.streak = 0;
+    mc.claimedDates = [];
+    mcSaveData(mc);
+  }
+  return mc;
+}
+
+function mcClaimDailyStreak() {
+  const mc = mcGetData();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (!Array.isArray(mc.claimedDates)) mc.claimedDates = [];
+
+  if (mc.claimedDates.includes(todayStr)) return;
+
+  const prevLevel = Math.floor(mc.xp / 250) + 1;
+  // Continue 7-day cycle if yesterday was active; otherwise start at Day 1 (also refreshes after 7 days)
+  if ((mc.lastActiveDate === yesterdayStr || mc.claimedDates.includes(yesterdayStr)) && mc.streak < 7) {
+    mc.streak = (Number(mc.streak) || 0) + 1;
+  } else {
+    mc.streak = 1;
+    mc.claimedDates = [];
+  }
+
+  const isSeventhDay = mc.streak === 7;
+  const streakXp = (50 + mc.streak * 10) + (isSeventhDay ? 150 : 0);
+  mc.xp += streakXp;
+  mc.lastActiveDate = todayStr;
+  mc.claimedDates.push(todayStr);
+  mcSaveData(mc);
+
+  const newLevel = Math.floor(mc.xp / 250) + 1;
+  renderCurrentView();
+  mcTriggerCelebration(
+    isSeventhDay ? '7-Day Streak Cycle Complete (+150 XP Bonus · Refreshes Tomorrow)' : `Day ${mc.streak} / 7 Streak Claimed`,
+    streakXp,
+    newLevel > prevLevel,
+    newLevel
+  );
+}
+
+function mcTriggerCelebration(title, xpGain, leveledUp, newLevel) {
+  const existing = document.getElementById('mcCelebrateToast');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.id = 'mcCelebrateToast';
+  toast.className = 'mc-celebrate';
+  toast.innerHTML = `
+    <div style="width:36px; height:36px; border-radius:9px; background:rgba(29,138,115,0.22); border:1px solid #1D8A73; display:grid; place-items:center; color:#4ADE80; font-weight:700; font-size:13px;">
+      +${xpGain}
+    </div>
+    <div>
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#F4A62A;">
+        ${leveledUp ? `Level Up · Rank ${newLevel} Unlocked` : 'Mission Accomplished'}
+      </div>
+      <div style="font-size:13px; font-weight:500; margin-top:2px;">${esc(title)}</div>
+    </div>
+  `;
+  document.body.appendChild(toast);
+
+  // Spawn celebratory geometric particles
+  const colors = ['#1D8A73', '#F4A62A', '#4ADE80', '#60A5FA'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'mc-burst';
+    p.style.left = (window.innerWidth - 160) + 'px';
+    p.style.top = '96px';
+    p.style.background = colors[i % colors.length];
+    const angle = (Math.PI * 2 * i) / 22;
+    const dist = 55 + Math.random() * 85;
+    p.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+    p.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 900);
+  }
+
+  setTimeout(() => {
+    if (toast.parentNode) toast.remove();
+  }, 3200);
+}
+
+function renderMissionControl() {
+  const mc = mcGetData();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+
+  // Level & XP progression (250 XP per level)
+  const xpPerLevel = 250;
+  const level = Math.floor(mc.xp / xpPerLevel) + 1;
+  const xpInLevel = mc.xp % xpPerLevel;
+  const xpPct = Math.round((xpInLevel / xpPerLevel) * 100);
+  const ranks = ['Cadet', 'Navigator', 'Strategist', 'Vanguard', 'Architect', 'Grandmaster'];
+  const rankTitle = ranks[Math.min(ranks.length - 1, level - 1)];
+
+  // Daily missions metrics
+  const totalMissions = mc.missions.length;
+  const doneMissions = mc.missions.filter(m => m.done).length;
+  const missionPct = totalMissions > 0 ? Math.round((doneMissions / totalMissions) * 100) : 0;
+
+  // Study-time comparison with previous day
+  const todayMins = Number((mc.dailyStudyMins && mc.dailyStudyMins[todayStr]) || 0);
+  const prevMins = Number((mc.dailyStudyMins && mc.dailyStudyMins[yesterdayStr]) || 0);
+  const diffMins = todayMins - prevMins;
+  const diffPct = prevMins > 0 ? Math.round((diffMins / prevMins) * 100) : (todayMins > 0 ? 100 : 0);
+
+  // Automatic Daily Productivity Score (0-100): 55% mission completion + 35% study minutes vs 120m target + 10% streak bonus
+  const timeScore = Math.min(100, Math.round((todayMins / 120) * 100));
+  const streakBonus = Math.min(10, mc.streak * 2);
+  const prodScore = Math.min(100, Math.round(missionPct * 0.55 + timeScore * 0.35 + streakBonus));
+
+  // SVG Ring helper
+  const ringSVG = (pct, color, label, sub) => {
+    const r = 44;
+    const c = 2 * Math.PI * r;
+    const offset = c - (Math.min(100, Math.max(0, pct)) / 100) * c;
+    return `
+      <div style="display:flex; align-items:center; gap:16px;">
+        <div class="ring-wrap">
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--border)" stroke-width="8"/>
+            <circle cx="56" cy="56" r="${r}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+          </svg>
+          <div class="ring-center">
+            <div class="mono" style="font-size:20px; font-weight:600; line-height:1;">${pct}%</div>
+            <div style="font-size:9.5px; color:var(--ink-3); margin-top:3px; text-transform:uppercase; letter-spacing:0.06em;">${label}</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13.5px; font-weight:600;">${sub}</div>
+          <div style="font-size:12px; color:var(--ink-2); margin-top:3px;">Updated live from mission telemetry</div>
+        </div>
+      </div>
+    `;
+  };
+
+  // Build 7-day mission history
+  const last7 = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 86400000);
+    const iso = d.toISOString().slice(0, 10);
+    const dayLabel = d.toLocaleDateString('en-US', { weekday: 'short' });
+    if (iso === todayStr) {
+      const earnedToday = mc.missions.filter(m => m.done).reduce((s, m) => s + (m.xp || 80), 0);
+      return { iso, dayLabel, completed: doneMissions, total: totalMissions, xpEarned: earnedToday, isToday: true };
+    }
+    const found = (mc.historyLog || []).find(h => h.date === iso);
+    return {
+      iso,
+      dayLabel,
+      completed: found ? found.completed : 0,
+      total: found ? found.total : 3,
+      xpEarned: found ? found.xpEarned : 0,
+      isToday: false
+    };
+  });
+  const maxXpDay = Math.max(300, ...last7.map(x => x.xpEarned));
+
+  // Achievement badges (8 milestones)
+  const totalHistCompleted = (mc.historyLog || []).reduce((s, h) => s + (Number(h.completed) || 0), 0) + doneMissions;
+  const badges = [
+    { code: 'CLM-01', name: 'First Check-In', desc: 'Claim your daily streak in Mission Control', unlocked: (mc.claimedDates || []).length >= 1 || mc.streak >= 1 },
+    { code: 'LVL-02', name: 'Orbital Focus', desc: 'Reach Commander Level 2 (250+ XP)', unlocked: level >= 2 },
+    { code: 'STK-05', name: '5-Day Momentum', desc: 'Maintain a 5-day consecutive streak', unlocked: mc.streak >= 5 },
+    { code: 'MSN-100', name: 'Clean Sweep', desc: 'Complete 100% of today’s active missions', unlocked: totalMissions > 0 && doneMissions === totalMissions },
+    { code: 'PRD-80', name: 'Peak Velocity', desc: 'Achieve an 80+ daily productivity score', unlocked: prodScore >= 80 },
+    { code: 'HRS-02', name: 'Deep Orbit', desc: 'Log 120+ study minutes in a single day', unlocked: todayMins >= 120 },
+    { code: 'OPS-10', name: 'Mission Veteran', desc: 'Complete 10 total study missions', unlocked: totalHistCompleted >= 10 },
+    { code: 'XP-1000', name: 'Grand Navigator', desc: 'Accumulate 1,000+ total Commander XP', unlocked: mc.xp >= 1000 }
+  ];
+
+  return `
+    <!-- Command Telemetry Hero -->
+    <div class="mc-hero" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div class="mc-badge-pill">Owl Mission Control · Telemetry Active</div>
+          <h1 class="editorial" style="font-size:38px; line-height:1.08; margin-top:10px; color:#FFFFFF;">
+            Level ${level} · ${rankTitle}
+          </h1>
+          <div style="font-size:12.5px; color:#A3B1AD; margin-top:4px;">
+            Total Experience: <span class="mono" style="color:#F4A62A; font-weight:600;">${mc.xp} XP</span> · ${xpPerLevel - xpInLevel} XP to Level ${level + 1}
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:stretch;">
+          <div style="padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); min-width:165px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#9CA3AF;">7-Day Cycle · ${mc.completedCycles || 0} Won</div>
+              <div class="mono" style="font-size:24px; font-weight:600; color:#F4A62A; margin-top:3px;">${mc.streak} / 7 Days</div>
+            </div>
+            <div style="margin-top:8px;">
+              ${(mc.claimedDates || []).includes(todayStr)
+                ? `<span style="display:inline-block; padding:4px 9px; border-radius:6px; background:rgba(74,222,128,0.16); border:1px solid rgba(74,222,128,0.35); color:#4ADE80; font-size:11px; font-weight:600;">Claimed Today</span>`
+                : `<button onclick="mcClaimDailyStreak()" style="width:100%; padding:6px 10px; border-radius:7px; background:#F4A62A; color:#121716; font-size:11.5px; font-weight:700; box-shadow:0 4px 14px rgba(244,166,42,0.35);">Click to Claim Streak</button>`
+              }
+            </div>
+          </div>
+          <div style="padding:12px 16px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); min-width:145px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:10px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase; color:#9CA3AF;">Productivity Score</div>
+              <div class="mono" style="font-size:24px; font-weight:600; color:#4ADE80; margin-top:3px;">${prodScore} / 100</div>
+            </div>
+            <div style="font-size:11px; color:#A3B1AD; margin-top:8px;">Auto-telemetry</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:#A3B1AD;">
+          <span>Level ${level} Progression</span>
+          <span class="mono">${xpInLevel} / ${xpPerLevel} XP (${xpPct}%)</span>
+        </div>
+        <div class="mc-xp-track">
+          <div class="mc-xp-fill" style="width:${xpPct}%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Rings & Previous-Day Study Comparison -->
+    <div class="grid-12" style="margin-bottom:18px;">
+      <div class="panel c-4">
+        <div class="kicker" style="margin-bottom:12px;">Daily Productivity Index</div>
+        ${ringSVG(prodScore, '#1D8A73', 'Score', prodScore >= 80 ? 'Optimal Execution' : prodScore >= 50 ? 'Steady Trajectory' : 'Initiating Sequence')}
+      </div>
+
+      <div class="panel c-4">
+        <div class="kicker" style="margin-bottom:12px;">Mission Completion Rate</div>
+        ${ringSVG(missionPct, '#F4A62A', 'Cleared', `${doneMissions} of ${totalMissions} Missions Done`)}
+      </div>
+
+      <div class="panel c-4" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span class="kicker">Study-Time Delta vs Yesterday</span>
+            <span class="tag ${diffMins >= 0 ? 'tag-low' : 'tag-high'} mono">${diffMins >= 0 ? '+' : ''}${diffMins}m (${diffMins >= 0 ? '+' : ''}${diffPct}%)</span>
+          </div>
+          <div style="display:flex; align-items:baseline; gap:12px; margin-top:6px;">
+            <div>
+              <div class="mono" style="font-size:28px; font-weight:600;">${todayMins}m</div>
+              <div style="font-size:11px; color:var(--ink-3);">Today</div>
+            </div>
+            <div style="color:var(--ink-3); font-size:12px;">vs</div>
+            <div>
+              <div class="mono" style="font-size:20px; font-weight:500; color:var(--ink-2);">${prevMins}m</div>
+              <div style="font-size:11px; color:var(--ink-3);">Yesterday</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); align-items:center;">
+          <span style="font-size:11.5px; color:var(--ink-2); flex:1;">Log focus block:</span>
+          <button class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="mcAddStudyMins(25)">+25m</button>
+          <button class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="mcAddStudyMins(50)">+50m</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Daily Missions & 7-Day Mission History -->
+    <div class="grid-12" style="margin-bottom:18px;">
+      <div class="panel c-7">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Daily Study Missions</div>
+            <div style="font-size:12px; color:var(--ink-2);">Deploy custom study objectives with deadlines and XP rewards</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 2fr 1.2fr 0.7fr auto; gap:8px; margin-bottom:16px;">
+          <input id="mcTitleInp" class="field" placeholder="Mission title (e.g. Master Graph BFS/DFS)..." onkeydown="if(event.key==='Enter')mcAddMission()">
+          <input id="mcDeadlineInp" class="field mono" type="time" value="21:00" title="Target deadline time">
+          <select id="mcXpSel" class="field mono" title="XP Reward">
+            <option value="60">60 XP</option>
+            <option value="100" selected>100 XP</option>
+            <option value="150">150 XP</option>
+          </select>
+          <button class="btn btn-solid" onclick="mcAddMission()">Deploy</button>
+        </div>
+
+        <div class="list-divide">
+          ${mc.missions.length === 0
+            ? `<div style="padding:26px 0; text-align:center; color:var(--ink-3); border:none;">No active missions deployed. Create your first mission above.</div>`
+            : mc.missions.map(m => {
+                const timePart = (m.deadline && m.deadline.includes('T')) ? m.deadline.split('T')[1] : (m.deadline || 'Today');
+                return `
+                  <div style="justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:11px; flex:1; min-width:0;">
+                      <button class="chk ${m.done ? 'on' : ''}" onclick="mcToggleMission('${m.id}')">${SVG_CHECK}</button>
+                      <div style="flex:1; min-width:0;">
+                        <div style="font-weight:500; font-size:13px; overflow-wrap:anywhere; ${m.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${esc(m.title)}</div>
+                        <div style="font-size:11.5px; color:var(--ink-2);">Deadline: <span class="mono">${esc(timePart)}</span></div>
+                      </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                      <span class="tag ${m.done ? 'tag-low' : 'tag-medium'} mono">+${m.xp} XP</span>
+                      <button onclick="mcRemoveMission('${m.id}')" title="Remove mission" style="width:24px; height:24px; border-radius:6px; color:var(--ink-3); font-size:15px;" onmouseover="this.style.background='var(--crimson-bg)'; this.style.color='var(--crimson)';" onmouseout="this.style.background='transparent'; this.style.color='var(--ink-3)';">&times;</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+          }
+        </div>
+      </div>
+
+      <!-- 7-Day Mission History -->
+      <div class="panel c-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">7-Day Mission History</div>
+              <div style="font-size:12px; color:var(--ink-2);">Daily XP & cleared mission telemetry</div>
+            </div>
+          </div>
+
+          <div style="height:165px; display:flex; align-items:flex-end; gap:10px; padding-top:16px; margin-bottom:14px;">
+            ${last7.map(d => `
+              <div style="flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px;">
+                <span class="mono" style="font-size:9.5px; color:var(--ink-3);">${d.xpEarned}</span>
+                <div class="mc-hist-bar" style="height:${Math.max(8, Math.round((d.xpEarned / maxXpDay) * 115))}px; ${d.isToday ? 'background:linear-gradient(180deg, #F4A62A 0%, #C47A2C 100%);' : ''}"></div>
+                <span style="font-size:10.5px; font-weight:${d.isToday ? '700' : '500'}; color:${d.isToday ? 'var(--ink)' : 'var(--ink-2)'};">${d.dayLabel}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="list-divide">
+          ${last7.slice().reverse().slice(0, 4).map(d => `
+            <div style="justify-content:space-between; padding:7px 2px; font-size:12px;">
+              <span style="font-weight:${d.isToday ? '600' : '400'};">${d.isToday ? 'Today' : d.iso}</span>
+              <span class="mono" style="color:var(--ink-2);">${d.completed}/${d.total} missions · <strong>${d.xpEarned} XP</strong></span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement Badges -->
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Mission Control Commendations</div>
+          <div style="font-size:12px; color:var(--ink-2);">Earned automatically from streaks, mission sweeps, and daily productivity scores</div>
+        </div>
+      </div>
+      <div class="grid-12">
+        ${badges.map(b => `
+          <div class="c-3" style="padding:14px; border-radius:11px; border:1px solid ${b.unlocked ? '#1D8A73' : 'var(--border)'}; background:${b.unlocked ? 'var(--surface-2)' : 'var(--bg)'}; opacity:${b.unlocked ? '1' : '0.68'};">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="mono" style="font-size:10.5px; font-weight:600; color:${b.unlocked ? '#1D8A73' : 'var(--ink-3)'};">${b.code}</span>
+              <span class="tag ${b.unlocked ? 'tag-low' : 'tag-muted'}">${b.unlocked ? 'Unlocked' : 'Locked'}</span>
+            </div>
+            <div style="font-size:14px; font-weight:600; margin-bottom:3px;">${b.name}</div>
+            <div style="font-size:12px; color:var(--ink-2);">${b.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function mcAddMission() {
+  const titleEl = document.getElementById('mcTitleInp');
+  const timeEl = document.getElementById('mcDeadlineInp');
+  const xpEl = document.getElementById('mcXpSel');
+  const title = titleEl ? titleEl.value.trim() : '';
+  if (!title) return;
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const deadline = todayStr + 'T' + (timeEl && timeEl.value ? timeEl.value : '21:00');
+  const xp = Number(xpEl ? xpEl.value : 100) || 100;
+
+  const mc = mcGetData();
+  mc.missions.unshift({
+    id: 'm_' + Date.now(),
+    title,
+    deadline,
+    xp,
+    done: false,
+    completedDate: null
+  });
+  mcSaveData(mc);
+  renderCurrentView();
+}
+
+function mcToggleMission(id) {
+  const mc = mcGetData();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const m = mc.missions.find(x => x.id === id);
+  if (!m) return;
+
+  const prevLevel = Math.floor(mc.xp / 250) + 1;
+  m.done = !m.done;
+  if (m.done) {
+    m.completedDate = todayStr;
+    mc.xp += m.xp;
+    if (mc.lastActiveDate !== todayStr) {
+      mc.streak = mc.streak >= 7 ? 1 : mc.streak + 1;
+      mc.lastActiveDate = todayStr;
+    }
+    mcSaveData(mc);
+    const newLevel = Math.floor(mc.xp / 250) + 1;
+    renderCurrentView();
+    mcTriggerCelebration(m.title, m.xp, newLevel > prevLevel, newLevel);
+  } else {
+    m.completedDate = null;
+    mc.xp = Math.max(0, mc.xp - m.xp);
+    mcSaveData(mc);
+    renderCurrentView();
+  }
+}
+
+function mcRemoveMission(id) {
+  const mc = mcGetData();
+  mc.missions = mc.missions.filter(m => m.id !== id);
+  mcSaveData(mc);
+  renderCurrentView();
+}
+
+function mcAddStudyMins(mins) {
+  const mc = mcGetData();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (!mc.dailyStudyMins) mc.dailyStudyMins = {};
+  mc.dailyStudyMins[todayStr] = (Number(mc.dailyStudyMins[todayStr]) || 0) + mins;
+  mc.xp += Math.round(mins * 0.8);
+  mcSaveData(mc);
+  renderCurrentView();
+}
+
+// --- 15. SCIENTIFIC CALCULATOR (ZERO DATABASE) ---
+function renderScratchpad() {
+  return `
+    <div style="margin-bottom:22px;">
+      <h1 class="editorial" style="font-size:34px; line-height:1.1;">Scientific Calculator</h1>
+      <div style="font-size:12.5px; color:var(--ink-2); margin-top:3px;">Evaluate mathematical formulas, logarithms, powers, and trigonometry directly in memory</div>
+    </div>
+
+    <div class="grid-12">
+      <div class="panel c-7">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Expression Evaluator</div>
+            <div style="font-size:12px; color:var(--ink-2);">Supports +, -, *, /, ^, sqrt(), sin(), cos(), tan(), log(), ln(), pi, e</div>
+          </div>
+          <button class="btn" style="padding:4px 10px;" onclick="state.calcExpr=''; state.calcResult='0'; renderCurrentView();">Clear</button>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <input id="calcExprInp" class="field mono" style="font-size:14px;" value="${esc(state.calcExpr)}" placeholder="e.g. sqrt(144) + 2^5" onkeydown="if(event.key==='Enter')evalMathExpr()">
+          <button class="btn btn-solid" style="padding:8px 18px;" onclick="evalMathExpr()">Solve</button>
+        </div>
+
+        <div style="padding:16px 18px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <span class="kicker">Result</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="mono" style="font-size:26px; font-weight:600;">${esc(state.calcResult)}</span>
+            <button class="btn" style="padding:4px 9px; font-size:11px;" onclick="navigator.clipboard && navigator.clipboard.writeText(state.calcResult)">Copy</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:7px;">
+          ${['7','8','9','/','4','5','6','*','1','2','3','-','0','.','^','+'].map(k => `
+            <button class="btn mono" style="padding:11px; font-weight:600; font-size:14px;" onclick="appendCalcToken('${k}')">${k}</button>
+          `).join('')}
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('sqrt(')">sqrt</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('log(')">log10</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('sin(')">sin</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('cos(')">cos</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('pi')">pi</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('e')">e</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken('(')">(</button>
+          <button class="btn mono" style="padding:9px; font-size:12px;" onclick="appendCalcToken(')')">)</button>
+        </div>
+      </div>
+
+      <div class="panel c-5">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Session Tape</div>
+            <div style="font-size:12px; color:var(--ink-2);">Click any past expression to reuse it</div>
+          </div>
+          ${state.calcHistory.length > 0 ? `<button class="btn" style="padding:4px 9px; font-size:11px;" onclick="state.calcHistory=[]; renderCurrentView();">Clear Tape</button>` : ''}
+        </div>
+
+        ${state.calcHistory.length === 0
+          ? `<div style="padding:36px 12px; text-align:center; color:var(--ink-3); font-size:12.5px;">No calculations yet. Enter an expression and press Solve.</div>`
+          : `<div class="list-divide">
+              ${state.calcHistory.slice(0, 10).map(h => `
+                <div style="justify-content:space-between; cursor:pointer;" onclick="state.calcExpr='${esc(h.expr)}'; state.calcResult='${esc(h.ans)}'; renderCurrentView();">
+                  <span class="mono" style="font-size:12.5px; color:var(--ink-2); overflow-wrap:anywhere;">${esc(h.expr)}</span>
+                  <span class="mono" style="font-size:13px; font-weight:600; flex-shrink:0;">= ${esc(h.ans)}</span>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      </div>
+    </div>
+  `;
+}
+
+function appendCalcToken(tok) {
+  const inp = document.getElementById('calcExprInp');
+  if (!inp) return;
+  inp.value += tok;
+  state.calcExpr = inp.value;
+  inp.focus();
+}
+
+function evalMathExpr() {
+  const inp = document.getElementById('calcExprInp');
+  const raw = (inp ? inp.value : state.calcExpr).trim();
+  state.calcExpr = raw;
+  if (!raw) return;
+  try {
+    const sanitized = raw
+      .replace(/\^/g, '**')
+      .replace(/\bsqrt\(/g, 'Math.sqrt(')
+      .replace(/\bsin\(/g, 'Math.sin(')
+      .replace(/\bcos\(/g, 'Math.cos(')
+      .replace(/\btan\(/g, 'Math.tan(')
+      .replace(/\blog\(/g, 'Math.log10(')
+      .replace(/\bln\(/g, 'Math.log(')
+      .replace(/\bpi\b/gi, 'Math.PI')
+      .replace(/\be\b/g, 'Math.E');
+    if (!/^[0-9+\-*/().,\sMathPIEsqrtcintaolg]+$/.test(sanitized)) {
+      throw new Error('Invalid expression');
+    }
+    const val = Function('"use strict"; return (' + sanitized + ')')();
+    if (typeof val !== 'number' || !isFinite(val)) throw new Error('Math error');
+    const formatted = Number.isInteger(val) ? String(val) : Number(val.toFixed(6)).toString();
+    state.calcResult = formatted;
+    state.calcHistory.unshift({ expr: raw, ans: formatted });
+  } catch {
+    state.calcResult = 'Invalid expression';
+  }
+  renderCurrentView();
+}
+
+// --- 16. SETTINGS & OWLSQL ---
+function renderSettings() {
+  const settings = db.getSettings();
+  const tables = ['subjects', 'tasks', 'flashcards', 'notes', 'exams', 'sessions', 'focus_logs', 'distractions'];
+  return `
+    <div class="grid-12">
+      <div class="panel c-6">
+        <div class="panel-head"><div class="panel-title">Preferences & Account</div></div>
+        <div class="list-divide">
+          <div style="justify-content:space-between;">
+            <div>
+              <div style="font-weight:500;">Appearance Theme</div>
+              <div style="font-size:12px; color:var(--ink-2);">Switch between Light Paper and Dark Studio</div>
+            </div>
+            <button class="btn" onclick="toggleTheme(); renderCurrentView();">Toggle Theme</button>
+          </div>
+          <div style="justify-content:space-between;">
+            <div>
+              <div style="font-weight:500;">Daily Study Goal (minutes)</div>
+              <div style="font-size:12px; color:var(--ink-2);">Target focus minutes per day</div>
+            </div>
+            <input class="field" type="number" style="width:96px;" value="${settings.dailyGoal}" onchange="db.saveSettings({dailyGoal: Math.max(15, Number(this.value)||120)}); renderCurrentView();">
+          </div>
+          <div style="justify-content:space-between;">
+            <div>
+              <div style="font-weight:500;">Browser Session Alerts</div>
+              <div style="font-size:12px; color:var(--ink-2);">Notify when a focus block finishes</div>
+            </div>
+            <button class="btn" onclick="requestBrowserAlerts()">${settings.browserNotify ? 'Enabled' : 'Enable Alerts'}</button>
+          </div>
+          <div style="justify-content:space-between; padding-top:14px;">
+            <div>
+              <div style="font-weight:500;">${esc(state.user.name)}</div>
+              <div style="font-size:11.5px; color:var(--ink-2);">${esc(state.user.email)}</div>
+            </div>
+            <button class="btn" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel c-6">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">OwlSQL Local Database & JSON Backup</div>
+            <div style="font-size:12px; color:var(--ink-2);">Scoped to user <span class="mono">${esc(db.userId)}</span> in browser localStorage</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:16px;">
+          ${tables.map(t => `
+            <div style="padding:9px; border-radius:8px; background:var(--bg); border:1px solid var(--border); text-align:center;">
+              <div class="mono" style="font-size:15px; font-weight:500;">${db.selectAll(t).length}</div>
+              <div style="font-size:10.5px; color:var(--ink-2);">${t}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+          <button class="btn btn-solid" onclick="downloadJsonBackup()">Export JSON Backup</button>
+          <label class="btn" style="cursor:pointer;">
+            Restore JSON Backup
+            <input type="file" accept=".json" style="display:none;" onchange="handleJsonRestore(event)">
+          </label>
+        </div>
+
+        <div style="padding-top:14px; border-top:1px solid var(--border);">
+          <div style="font-weight:500; font-size:12.5px; color:var(--crimson); margin-bottom:4px;">Data Management & Cleanup</div>
+          <div style="font-size:11.5px; color:var(--ink-2); margin-bottom:10px;">Remove all sample data to start with a clean slate, or restore demo records.</div>
+          ${!state.wipeConfirm
+            ? `<div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-danger" onclick="state.wipeConfirm = 'clean'; renderCurrentView();">Clean All Data (Start Blank)</button>
+                <button class="btn" onclick="state.wipeConfirm = 'demo'; renderCurrentView();">Restore Sample Data</button>
+              </div>`
+            : state.wipeConfirm === 'clean'
+            ? `<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--crimson);">Delete all subjects, tasks, flashcards, notes, exams, logs, and missions?</span>
+                <button class="btn btn-danger" onclick="db.clearAllEmpty(); state.wipeConfirm=null; renderCurrentView();">Yes, Clean All Data</button>
+                <button class="btn" onclick="state.wipeConfirm=null; renderCurrentView();">Cancel</button>
+              </div>`
+            : `<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--ink-2);">Replace current records with sample study data?</span>
+                <button class="btn btn-solid" onclick="localStorage.removeItem('owl_sql_' + db.userId + '_initialized'); db.wipeAll(); state.wipeConfirm=null; renderCurrentView();">Restore Sample Data</button>
+                <button class="btn" onclick="state.wipeConfirm=null; renderCurrentView();">Cancel</button>
+              </div>`
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function requestBrowserAlerts() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(perm => {
+      db.saveSettings({ browserNotify: perm === 'granted' });
+      renderCurrentView();
+    });
+  }
+}
+function downloadJsonBackup() {
+  const blob = new Blob([JSON.stringify(db.exportSnapshot(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `owl-study-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+function handleJsonRestore(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try { db.importSnapshot(JSON.parse(e.target.result)); renderCurrentView(); }
+    catch { alert('Could not parse JSON backup file.'); }
+  };
+  reader.readAsText(file);
+}
+
+// --- 17. ABOUT & PRIVACY POLICY ---
+function renderAbout() {
+  return `
+    <div class="grid-12">
+      <div class="panel c-6">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+          <div class="owl-mark" style="width:44px; height:44px; border-radius:11px;"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Owl Study Logo">
+  <!-- Mortarboard Cap -->
+  <polygon points="32,6 10,16 32,26 54,16" fill="#1D8A73"/>
+  <path d="M20 20.5V27.5C20 27.5 25.5 31 32 31C38.5 31 44 27.5 44 27.5V20.5L32 26L20 20.5Z" fill="#187863"/>
+  <!-- Tassel -->
+  <path d="M50 17.5V31" stroke="#F4A62A" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="50" cy="32.5" r="2.2" fill="#F4A62A"/>
+  <!-- Brow Horns -->
+  <path d="M15 24C18 26 23 28.5 27 29.5L23 32.5C18.5 31 15.5 28 15 24Z" fill="#1D8A73"/>
+  <path d="M49 24C46 26 41 28.5 37 29.5L41 32.5C45.5 31 48.5 28 49 24Z" fill="#1D8A73"/>
+  <!-- Head & Eyes -->
+  <circle cx="24" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="40" cy="34" r="8.5" fill="#1D8A73"/>
+  <circle cx="24" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="40" cy="34" r="5.5" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="39.5" cy="34.5" r="3.4" fill="#F4A62A"/>
+  <circle cx="23.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <circle cx="38.3" cy="33.2" r="1.3" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <polygon points="32,35.5 28.8,40.5 32,44.5 35.2,40.5" fill="#F4A62A"/>
+  <!-- Chest Shield -->
+  <path d="M23.5 43.5C27 45 30 45.8 32 46.5C34 45.8 37 45 40.5 43.5L38.5 55.5L32 59.5L25.5 55.5L23.5 43.5Z" fill="#F4A62A"/>
+  <!-- Wings -->
+  <path d="M22.5 43C15.5 43.5 11.5 49.5 13.5 56.5C15 60 19.5 60 22.5 56.5C24 54.5 24 47.5 22.5 43Z" fill="#1D8A73"/>
+  <path d="M41.5 43C48.5 43.5 52.5 49.5 50.5 56.5C49 60 44.5 60 41.5 56.5C40 54.5 40 47.5 41.5 43Z" fill="#1D8A73"/>
+  <!-- Feet -->
+  <rect x="24.5" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="28.3" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="32.9" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+  <rect x="36.7" y="59" width="2.8" height="4.5" rx="1.4" fill="#F4A62A"/>
+</svg></div>
+          <div>
+            <div style="font-size:16px; font-weight:700; letter-spacing:-0.02em;">Owl Study</div>
+            <div class="kicker">Independent Student Software</div>
+          </div>
+        </div>
+        <h2 class="editorial" style="font-size:34px; line-height:1.1; margin-bottom:12px;">Made by a student, for students.</h2>
+        <p style="color:var(--ink-2); line-height:1.7; margin-bottom:18px;">
+          Created with love & affection for students, by student <strong style="color:var(--ink);">Priyanshu Sharma</strong>.
+          Owl Study brings subjects, syllabi, calendar planning, spaced revision, flashcards, a 3D split-flap clock, and focus sessions together in one calm workspace.
+        </p>
+        <div style="font-size:13px; color:var(--ink-2);">
+          Developer email: <a href="mailto:team.owl.study@gmail.com" style="color:var(--ink); font-weight:600; text-decoration:underline;">team.owl.study@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="panel c-6">
+        <div class="panel-head"><div class="panel-title">Privacy Policy, Terms & Local Data Ownership</div></div>
+        <div class="list-divide">
+          <div style="flex-direction:column; align-items:flex-start; gap:4px;">
+            <div style="font-weight:600; font-size:13px;">1. Local-First Data Storage (OwlSQL)</div>
+            <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+              All subjects, tasks, homework, notes, flashcards, exams, and focus logs stay inside your browser's <span class="mono">localStorage</span> under account-scoped keys. No external servers receive your study records.
+            </div>
+          </div>
+          <div style="flex-direction:column; align-items:flex-start; gap:4px;">
+            <div style="font-weight:600; font-size:13px;">2. Zero Tracking & Zero Third-Party Ads</div>
+            <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+              Owl Study contains zero advertising trackers, analytics beacons, or third-party data brokers.
+            </div>
+          </div>
+          <div style="flex-direction:column; align-items:flex-start; gap:4px;">
+            <div style="font-weight:600; font-size:13px;">3. Export & Complete Erasure</div>
+            <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+              Export your entire study database as a JSON file or permanently wipe all local tables anytime in <strong>Settings & SQL</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 7. COMMAND PALETTE
+// ============================================================================
+const CMD_ACTIONS = [
+  { label: 'Go to Dashboard', run: () => navigate('dashboard') },
+  { label: 'Open 3D Mechanical Flip Clock', run: () => navigate('focus', 'flip') },
+  { label: 'Open Pomodoro Focus Timer', run: () => navigate('focus', 'pomodoro') },
+  { label: 'Open Study Stopwatch', run: () => navigate('focus', 'stopwatch') },
+  { label: 'My Subjects & Syllabus', run: () => navigate('subjects') },
+  { label: 'Study Calendar', run: () => navigate('calendar') },
+  { label: 'Study Planner', run: () => navigate('planner') },
+  { label: 'Spaced Revision Planner', run: () => navigate('revision') },
+  { label: 'Exam Countdown', run: () => navigate('exams') },
+  { label: 'Tasks', run: () => navigate('tasks') },
+  { label: 'Homework', run: () => navigate('homework') },
+  { label: 'Notes', run: () => navigate('notes') },
+  { label: 'Spaced Flashcards', run: () => navigate('flashcards') },
+  { label: 'Owl Mission Control', run: () => navigate('mission') },
+  { label: 'Scientific Calculator', run: () => navigate('scratchpad') },
+  { label: 'Analytics', run: () => navigate('analytics') },
+  { label: 'Achievements', run: () => navigate('achievements') },
+  { label: 'Settings & JSON Backup', run: () => navigate('settings') },
+  { label: 'About & Privacy Policy', run: () => navigate('about') },
+  { label: 'Toggle Light / Dark Theme', run: () => { toggleTheme(); renderCurrentView(); } }
+];
+
+function openCmd() {
+  document.getElementById('cmdModal').classList.add('open');
+  const inp = document.getElementById('cmdInput');
+  inp.value = ''; inp.focus();
+  renderCmdList();
+}
+function closeCmd() { document.getElementById('cmdModal').classList.remove('open'); }
+function renderCmdList() {
+  const q = document.getElementById('cmdInput').value.trim().toLowerCase();
+  const matches = CMD_ACTIONS.filter(a => a.label.toLowerCase().includes(q));
+  const box = document.getElementById('cmdResults');
+  let html = matches.map(a => `
+    <button style="text-align:left; padding:8px 11px; border-radius:7px; font-weight:500; font-size:13px;" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'" onclick="CMD_ACTIONS[${CMD_ACTIONS.indexOf(a)}].run(); closeCmd();">
+      ${esc(a.label)}
+    </button>
+  `).join('');
+  if (q.length > 0) {
+    html = `
+      <button style="text-align:left; padding:8px 11px; border-radius:7px; font-weight:600; font-size:13px; background:var(--surface-2);" onclick="quickCreateFromCmd()">
+        Add Task: "${esc(document.getElementById('cmdInput').value.trim())}"
+      </button>
+    ` + html;
+  }
+  box.innerHTML = html;
+}
+function quickCreateFromCmd() {
+  const title = document.getElementById('cmdInput').value.trim();
+  if (!title) return;
+  db.insert('tasks', { title, subject: 'General', priority: 'Medium', deadline: new Date().toISOString().slice(0, 10), kind: 'task', done: false });
+  closeCmd();
+  renderCurrentView();
+}
+function handleCmdKey(e) {
+  if (e.key === 'Escape') closeCmd();
+  if (e.key === 'Enter') quickCreateFromCmd();
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') closeCmd();
+});
+
+// ============================================================================
+// 8. INIT
+// ============================================================================
+(function init() {
+  try {
+    const saved = localStorage.getItem('owl_active_session');
+    if (saved) completeLogin(JSON.parse(saved));
+  } catch {}
+})();
+</script>
+</body>
+</html>
