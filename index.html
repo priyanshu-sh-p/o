@@ -1040,6 +1040,10 @@ body.dark .topbar { background: rgba(13, 13, 12, 0.85); }
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       About & Privacy
     </button>
+    <button class="nav-link" data-page="referral" onclick="navigate('referral')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Referral
+    </button>
 
     <div class="sidebar-foot">
       <div class="credit-note">
@@ -1380,7 +1384,8 @@ const PAGE_NAMES = {
   mission: 'Owl Mission Control',
   scratchpad: 'Scientific Calculator',
   settings: 'Settings & SQL',
-  about: 'About & Privacy'
+  about: 'About & Privacy',
+  referral: 'Referral & Invite'
 };
 
 const SVG_CHECK = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>`;
@@ -1711,7 +1716,8 @@ function renderCurrentView() {
     mission: renderMissionControl,
     scratchpad: renderScratchpad,
     settings: renderSettings,
-    about: renderAbout
+    about: renderAbout,
+    referral: renderReferral
   };
   root.innerHTML = (map[state.page] || renderDashboard)();
   syncClockDisplays();
@@ -3714,6 +3720,104 @@ function renderAbout() {
   `;
 }
 
+// --- 18. REFERRAL SECTION ---
+function renderReferral() {
+  const refLink = 'https://priyanshu-sh-p.github.io/o/';
+  const longMessage = [
+    "Hey! I've been using Owl Study to keep my semester organized, and I wanted to share it with you before exams ramp up.",
+    "",
+    "Instead of juggling five different apps for subjects, chapters, tasks, homework, notes, flashcards, focus timers, and mission tracking, Owl Study puts everything into one calm, distraction-free workspace built specifically for students.",
+    "",
+    "What makes it really helpful day to day:",
+    "• Plan subjects and chapters, track tasks and homework deadlines, and stay ahead of exams with countdowns.",
+    "• Run Pomodoro, custom focus sessions, or stopwatch blocks with a 3D split-flap clock and a distraction park so stray thoughts don't break your concentration.",
+    "• Use spaced-repetition flashcards and Owl Mission Control (with daily missions, XP levels, 7-day streak cycles, and progress rings) to stay consistent.",
+    "• Everything runs locally in your browser with JSON export/restore—no clutter, no ads, and easy to pick up right away.",
+    "",
+    "Check out Owl Study here: " + refLink
+  ].join("\n");
+
+  return `
+    <div class="grid-12">
+      <div class="panel c-7">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Share Owl Study With Friends & Classmates</div>
+            <div style="font-size:12px; color:var(--ink-2);">Copy the invite link or send the full referral message below</div>
+          </div>
+          <span class="tag tag-low">Student Invite</span>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <label class="kicker" style="display:block; margin-bottom:6px;">Referral Link</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="refLinkField" class="field mono" readonly value="${esc(refLink)}" style="flex:1; min-width:220px;">
+            <button class="btn btn-solid" onclick="copyReferralText('${esc(refLink)}', 'refLinkStatus')">Copy Link</button>
+            <a class="btn" href="${esc(refLink)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Open Link</a>
+          </div>
+          <div id="refLinkStatus" style="font-size:11.5px; color:var(--emerald); margin-top:5px; min-height:16px;"></div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+            <label class="kicker">Referral Message</label>
+            <button class="btn btn-solid" style="padding:5px 12px;" onclick="copyReferralMessage()">Copy Full Message</button>
+          </div>
+          <textarea id="refMessageBox" class="field" rows="13" style="line-height:1.65; resize:vertical;">${esc(longMessage)}</textarea>
+          <div id="refMsgStatus" style="font-size:11.5px; color:var(--emerald); margin-top:6px; min-height:16px;"></div>
+        </div>
+      </div>
+
+      <div class="panel c-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="panel-head">
+            <div class="panel-title">Why Pass It Along</div>
+          </div>
+          <div class="list-divide">
+            <div style="flex-direction:column; align-items:flex-start; gap:3px;">
+              <div style="font-weight:600; font-size:13px;">Study Together, Stay Accountable</div>
+              <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+                Sharing a calm study setup with classmates makes it easier to stick to daily focus blocks, revision intervals, and exam prep.
+              </div>
+            </div>
+            <div style="flex-direction:column; align-items:flex-start; gap:3px;">
+              <div style="font-weight:600; font-size:13px;">Direct Web Access</div>
+              <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+                Anyone can open <span class="mono">${esc(refLink)}</span> directly in their browser and start organizing right away.
+              </div>
+            </div>
+            <div style="flex-direction:column; align-items:flex-start; gap:3px;">
+              <div style="font-weight:600; font-size:13px;">Built for Students</div>
+              <div style="font-size:12.5px; color:var(--ink-2); line-height:1.6;">
+                Created with love & affection for students, by student <strong style="color:var(--ink);">Priyanshu Sharma</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function copyReferralText(text, statusId) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const el = document.getElementById(statusId);
+  if (el) el.textContent = 'Copied to clipboard!';
+}
+
+function copyReferralMessage() {
+  const box = document.getElementById('refMessageBox');
+  const text = box ? box.value : '';
+  if (!text) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  const el = document.getElementById('refMsgStatus');
+  if (el) el.textContent = 'Full referral message copied to clipboard!';
+}
+
 // ============================================================================
 // 7. COMMAND PALETTE
 // ============================================================================
@@ -3737,6 +3841,7 @@ const CMD_ACTIONS = [
   { label: 'Achievements', run: () => navigate('achievements') },
   { label: 'Settings & JSON Backup', run: () => navigate('settings') },
   { label: 'About & Privacy Policy', run: () => navigate('about') },
+  { label: 'Referral & Invite Link', run: () => navigate('referral') },
   { label: 'Toggle Light / Dark Theme', run: () => { toggleTheme(); renderCurrentView(); } }
 ];
 
